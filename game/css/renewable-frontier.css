@@ -1,0 +1,114 @@
+.renewable-stage{position:relative;height:min(640px,76vh);min-height:480px;overflow:hidden;border-bottom:1px solid rgba(17,28,44,.2);background:linear-gradient(#8fc7df 0 52%,#c9ddbb 52% 100%)}
+.renewable-toolbar{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:1rem max(1rem,calc((100% - 74rem)/2));background:linear-gradient(rgba(17,28,44,.62),transparent);color:#fff}
+.renewable-toolbar .eyebrow{margin:0;color:#fff}
+.renewable-toolbar strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.15rem}
+.renewable-toolbar small{display:block;margin-top:.25rem;font-family:"IBM Plex Mono",monospace;font-size:.62rem}
+.renewable-toolbar button{min-height:42px;padding:.45rem .75rem;border:1px solid rgba(255,255,255,.7);background:rgba(17,28,44,.3);color:#fff;cursor:pointer}
+.renewable-intro{position:absolute;z-index:16;top:43%;left:50%;width:min(560px,calc(100% - 2rem));transform:translate(-50%,-50%);color:#fff;text-align:center;text-shadow:0 3px 20px rgba(17,28,44,.6);pointer-events:none;animation:renewable-intro 4.5s ease forwards}
+.renewable-intro p{font-family:"Source Serif 4",Georgia,serif;font-size:1.2rem}
+.renewable-intro strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,6vw,4.2rem);line-height:1}
+@keyframes renewable-intro{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+.renewable-hud{position:absolute;z-index:15;top:5rem;left:1rem;display:grid;gap:.25rem;max-width:min(390px,calc(100% - 2rem));padding:.6rem .75rem;border:1px solid rgba(255,255,255,.38);background:rgba(17,28,44,.68);color:#f6f3eb;font-family:"IBM Plex Mono",monospace;font-size:.67rem;backdrop-filter:blur(8px)}
+.renewable-hud strong{color:#f6c453;font-size:.7rem}
+.renewable-hud span{color:#fff}
+.renewable-hud small{color:#c8e8d1}
+.renewable-viewport{position:absolute;inset:0;overflow:hidden;outline:none}
+.renewable-viewport:focus-visible{box-shadow:inset 0 0 0 3px #5eead4}
+.renewable-world{position:absolute;left:0;bottom:0;width:2200px;height:100%;transform:translate3d(0,0,0)}
+.renewable-sun{position:absolute;top:86px;right:280px;width:104px;height:104px;border-radius:50%;background:#f6c453;box-shadow:0 0 58px rgba(246,196,83,.55)}
+.renewable-cloud{position:absolute;width:135px;height:28px;border-radius:30px;background:rgba(246,243,235,.78)}
+.renewable-cloud:before,.renewable-cloud:after{position:absolute;bottom:0;border-radius:50%;background:inherit;content:""}
+.renewable-cloud:before{left:18px;width:58px;height:58px}
+.renewable-cloud:after{right:12px;width:72px;height:72px}
+.renewable-cloud--one{left:240px;top:150px}
+.renewable-cloud--two{left:1170px;top:205px;transform:scale(.75)}
+.renewable-mountains{position:absolute;inset:0 0 78px;overflow:hidden}
+.renewable-mountains:before,.renewable-mountains:after{position:absolute;bottom:0;width:0;height:0;border-right:300px solid transparent;border-bottom:270px solid #76999a;border-left:300px solid transparent;content:""}
+.renewable-mountains:before{left:520px}
+.renewable-mountains:after{left:1180px;border-right-width:390px;border-bottom-width:340px;border-left-width:390px;border-bottom-color:#668d8c}
+.renewable-hills{position:absolute;z-index:1;right:-80px;bottom:78px;left:-80px;height:210px;border-radius:50% 50% 0 0;background:#83aa7e;box-shadow:-720px 35px 0 35px #8fb68a,620px 28px 0 15px #749c73}
+.renewable-building{position:absolute;z-index:3;left:980px;bottom:78px;width:158px;height:104px;border:6px solid #8b7658;background:#d9c9a7;box-shadow:inset 0 15px 0 #a88b63}
+.renewable-building:before{position:absolute;top:-50px;left:-16px;width:0;height:0;border-right:90px solid transparent;border-bottom:52px solid #9a6f52;border-left:90px solid transparent;content:""}
+.renewable-building i{position:absolute;top:22px;left:22px;width:35px;height:35px;border:4px solid #718ba5;background:#9fc5d8}
+.renewable-building b{position:absolute;right:19px;bottom:0;width:34px;height:62px;border:4px solid #8b7658;background:#718ba5}
+.renewable-tree{position:absolute;z-index:4;bottom:78px;width:100px;height:175px}
+.renewable-tree:before{position:absolute;bottom:0;left:42px;width:20px;height:92px;border-radius:12px 12px 2px 2px;background:#765f43;content:""}
+.renewable-tree i,.renewable-tree b{position:absolute;left:5px;width:90px;height:82px;border-radius:48% 52% 48% 52%;background:#547b5a;box-shadow:inset -12px -8px 0 rgba(17,28,44,.12)}
+.renewable-tree i{top:0}
+.renewable-tree b{top:42px;left:0;width:100px;height:76px;background:#648c62}
+.renewable-tree--one{left:780px}
+.renewable-tree--two{left:1390px;transform:scale(.78);transform-origin:bottom}
+.renewable-turbine{position:absolute;z-index:3;bottom:78px;width:120px;height:300px}
+.renewable-turbine:before{position:absolute;bottom:0;left:57px;width:8px;height:245px;border-radius:8px;background:#f6f3eb;box-shadow:0 0 9px rgba(255,255,255,.5);content:""}
+.renewable-turbine i{position:absolute;top:40px;left:52px;width:18px;height:18px;border:3px solid #f6c453;border-radius:50%;background:#26385a}
+.renewable-turbine b{position:absolute;top:45px;left:59px;width:7px;height:112px;border-radius:8px;background:#f6f3eb;transform-origin:50% 5px;animation:turbine-spin 7s linear infinite}
+.renewable-turbine b:before,.renewable-turbine b:after{position:absolute;top:0;left:0;width:7px;height:112px;border-radius:8px;background:#f6f3eb;content:""}
+.renewable-turbine b:before{transform:rotate(120deg)}
+.renewable-turbine b:after{transform:rotate(240deg)}
+@keyframes turbine-spin{to{transform:rotate(360deg)}}
+.renewable-turbine--one{left:240px;transform:scale(.78);transform-origin:bottom}
+.renewable-turbine--two{left:1210px;transform:scale(.95);transform-origin:bottom}
+.renewable-turbine--three{left:1820px;transform:scale(.68);transform-origin:bottom}
+.renewable-platform{position:absolute;z-index:4;bottom:78px;height:25px;border:4px solid #8b7658;border-radius:6px;background:repeating-linear-gradient(90deg,#d5c19b 0 42px,#bba88a 42px 46px);box-shadow:0 9px 0 rgba(17,28,44,.18)}
+.renewable-platform--one{left:665px;width:160px}
+.renewable-platform--two{left:1510px;width:175px}
+.renewable-path{position:absolute;z-index:2;right:0;bottom:0;left:0;height:82px;border-top:6px solid #b5cf84;background:repeating-linear-gradient(90deg,#927e5a 0 68px,#816f50 68px 73px);box-shadow:inset 0 10px 0 rgba(17,28,44,.12)}
+.renewable-ground{position:absolute;z-index:7;right:0;bottom:0;left:0;height:78px;border-top:5px solid #b5cf84;background:linear-gradient(#739560 0 12px,#4c684c 12px)}
+.renewable-ground:after{position:absolute;inset:18px 0 0;background-image:radial-gradient(ellipse at 6px 6px,#c1d69b 0 3px,transparent 4px);background-size:42px 27px;content:""}
+.renewable-cell{position:absolute;z-index:9;left:0;bottom:86px;width:36px;height:36px;transform:translateX(-50%);border:3px solid #fff3bd;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4 0,#f6c453 50%,#bd8122 100%);box-shadow:0 0 24px rgba(246,196,83,.82);animation:energy-float 1.8s ease-in-out infinite}
+.renewable-cell:before{position:absolute;inset:7px;border:2px solid rgba(17,28,44,.5);border-radius:50%;content:""}
+.renewable-cell:after{position:absolute;top:-8px;left:50%;width:4px;height:52px;transform:translateX(-50%);background:rgba(255,243,189,.5);content:""}
+.renewable-cell.is-collected{animation:energy-collected .32s ease forwards}
+.renewable-cell[hidden]{display:none}
+@keyframes energy-float{50%{margin-bottom:7px}}
+@keyframes energy-collected{to{transform:translateX(-50%) scale(1.7);opacity:0}}
+.renewable-solar{position:absolute;z-index:8;left:0;bottom:78px;width:112px;height:74px;transform:translateX(-50%) skewX(-9deg);border:5px solid #bba88a;background:repeating-linear-gradient(90deg,transparent 0 24px,#8fc5d8 24px 27px),repeating-linear-gradient(0deg,#234b67 0 20px,#91bdd0 20px 23px);box-shadow:0 8px 0 #765f43;transition:filter .3s ease,box-shadow .3s ease}
+.renewable-solar:after{position:absolute;right:6px;bottom:-24px;left:6px;height:18px;border-right:5px solid #8b7658;border-left:5px solid #8b7658;content:""}
+.renewable-solar.is-active{filter:brightness(1.38);box-shadow:0 8px 0 #765f43,0 0 25px rgba(94,234,212,.8)}
+.renewable-solar.is-active:before{position:absolute;top:-7px;right:-7px;width:12px;height:12px;border-radius:50%;background:#5eead4;box-shadow:0 0 14px #5eead4;content:""}
+.renewable-station{position:absolute;z-index:9;left:0;bottom:78px;display:grid;place-items:center;gap:.3rem;width:102px;height:112px;transform:translateX(-50%);border:7px solid #8b7658;border-bottom-width:15px;border-radius:8px 8px 0 0;background:#26385a;box-shadow:0 -7px 0 #bba88a}
+.renewable-station span{display:grid;place-items:center;width:68px;height:42px;border:4px solid #718ba5;border-radius:5px;background:#111c2c;color:#5eead4;font:700 .72rem "IBM Plex Mono",monospace;text-shadow:0 0 8px #5eead4}
+.renewable-station i{width:7px;height:7px;border-radius:50%;background:#f6c453;box-shadow:0 0 9px #f6c453}
+.renewable-exit{position:absolute;z-index:5;right:20px;bottom:78px;width:140px;height:210px;border:12px solid #bba88a;border-bottom-width:20px;border-radius:65px 65px 5px 5px;background:rgba(17,28,44,.58);box-shadow:0 0 0 5px rgba(246,243,235,.4),0 0 24px rgba(17,28,44,.25);perspective:400px}
+.renewable-exit:before{position:absolute;inset:25px 18px 16px;border:2px solid rgba(246,196,83,.58);border-radius:46px 46px 3px 3px;background:rgba(17,28,44,.4);content:"";transition:transform .7s ease,opacity .7s ease;transform-origin:left center}
+.renewable-exit span{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);padding:.3rem .4rem;border:1px solid #f6c453;background:#111c2c;color:#f6c453;font:700 .6rem "IBM Plex Mono",monospace}
+.renewable-exit.is-open:before{transform:rotateY(-68deg);opacity:.25}
+.renewable-exit.is-open{box-shadow:0 0 0 5px #5eead4,0 0 34px rgba(94,234,212,.7)}
+.renewable-player{position:absolute!important;z-index:12;left:170px;bottom:78px;width:110px;height:150px;transform-origin:50% 100%;transition:left .08s linear,bottom .08s linear}
+.renewable-player svg{width:100%;height:100%;overflow:visible}
+.renewable-player.is-facing-left{transform:scaleX(-1)}
+.renewable-companion{position:absolute!important;z-index:11;left:110px;bottom:78px;width:58px;height:64px;transform-origin:50% 100%;transition:left .18s linear,bottom .12s linear}
+.renewable-companion svg{width:100%;height:100%;overflow:visible}
+.renewable-companion .robot-antenna{transform-box:fill-box;transform-origin:50% 100%;animation:renewable-antenna 2.4s ease-in-out infinite}
+.renewable-companion .robot-body{transform-box:fill-box;transform-origin:50% 100%;animation:renewable-hover 1.7s ease-in-out infinite}
+.renewable-companion.is-celebrating{animation:renewable-celebrate .8s ease-in-out}
+@keyframes renewable-antenna{50%{transform:rotate(7deg)}}
+@keyframes renewable-hover{50%{transform:translateY(-4px)}}
+@keyframes renewable-celebrate{35%{transform:translateY(-18px) rotate(-8deg)}70%{transform:translateY(-8px) rotate(8deg)}}
+.renewable-interaction{position:absolute;z-index:30;bottom:130px;left:50%;max-width:calc(100% - 2rem);transform:translateX(-50%);padding:.45rem .7rem;border:1px solid rgba(255,255,255,.6);background:rgba(17,28,44,.9);color:#fff;text-align:center;font: .7rem "IBM Plex Mono",monospace}
+.renewable-interaction span{color:#f6c453}
+.renewable-touch{position:absolute;z-index:25;right:1rem;bottom:1rem;left:1rem;display:none;justify-content:space-between;pointer-events:none}
+.renewable-touch>div{display:flex;gap:.5rem}
+.renewable-touch button{width:58px;height:58px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(17,28,44,.72);color:#fff;pointer-events:auto}
+.renewable-puzzle,.renewable-completion{width:min(470px,calc(100% - 2rem));margin:auto;padding:1.4rem;border:1px solid #718ba5;border-radius:12px;background:#fcfaf5;color:#18202a;box-shadow:0 20px 70px rgba(11,19,32,.48)}
+.renewable-puzzle::backdrop,.renewable-completion::backdrop{background:rgba(11,19,32,.76);backdrop-filter:blur(4px)}
+.renewable-puzzle form,.renewable-completion form{display:flex;justify-content:flex-end}
+.renewable-puzzle form button,.renewable-completion .renewable-completion__close{min-height:40px;padding:.3rem .65rem;border:1px solid #718ba5;background:transparent;color:#18202a}
+.renewable-puzzle h2,.renewable-completion h2{margin:.4rem 0 .8rem;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.05}
+.renewable-puzzle__answers{display:grid;gap:.5rem}
+.renewable-puzzle__answers button{min-height:48px;border:1px solid #26385a;background:#26385a;color:#fff;font-weight:700;cursor:pointer}
+.renewable-puzzle__answers button:hover:not(:disabled){background:#111c2c}
+.renewable-puzzle__answers button:disabled{opacity:.55;cursor:not-allowed}
+.renewable-puzzle [data-energy-result]{min-height:1.4em;color:#315d57;font-weight:600}
+.renewable-completion{text-align:center;border-color:#d6aa4d}
+.renewable-completion>button{min-height:48px;padding:.7rem 1rem;border:1px solid #111c2c;background:#111c2c;color:#fff;font:700 .72rem "IBM Plex Mono",monospace;cursor:pointer}
+.renewable-completion>button:focus-visible,.renewable-puzzle button:focus-visible{outline:3px solid #5eead4;outline-offset:3px}
+.renewable-pause{width:min(340px,calc(100% - 2rem));margin:auto;padding:1.3rem;border:1px solid #26385a;background:#fcfaf5;color:#18202a}
+.renewable-pause form{display:grid;gap:.7rem}
+.renewable-pause h2{font-family:"Source Serif 4",Georgia,serif}
+.renewable-pause button{min-height:44px;border:1px solid #18202a;background:transparent}
+.renewable-lock{position:absolute;z-index:40;top:50%;left:50%;display:grid;gap:.35rem;width:min(380px,calc(100% - 2rem));transform:translate(-50%,-50%);padding:1.2rem;border:1px solid rgba(232,238,248,.4);background:rgba(11,19,32,.94);color:#e8eef8;text-align:center}
+.renewable-lock strong{font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem}
+.renewable-lock[hidden]{display:none}
+@media(pointer:coarse),(max-width:700px){.renewable-stage{height:540px}.renewable-toolbar small{display:none}.renewable-hud{top:5rem;max-width:min(285px,calc(100% - 2rem));font-size:.6rem}.renewable-touch{display:flex}.renewable-player{width:100px;height:136px}.renewable-completion,.renewable-puzzle{padding:1rem}.renewable-sun{right:200px;width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){.renewable-stage *{animation:none!important;transition:none!important}}

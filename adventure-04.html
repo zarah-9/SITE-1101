@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adventure 04 — The Curiosity Citadel</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="game/css/summit.css">
+  <script src="js/gamification.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script type="module" src="game/adventure-04.js"></script>
+</head>
+<body>
+  <a class="skip" href="#summit-of-curiosity">Skip to The Curiosity Citadel</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="citadel-landing" data-citadel-landing>
+      <div class="citadel-landing__card">
+        <p class="eyebrow">ADVENTURE 04 · THE FINAL ADVENTURE</p>
+        <h1>The Curiosity Citadel</h1>
+        <p>Eight regions. Eight Knowledge Seals. One locked Grand Observatory. Explore the portfolio, solve each region's challenge and restore the Citadel.</p>
+        <button class="citadel-primary" type="button" data-citadel-launch>ENTER THE CITADEL</button>
+        <p class="citadel-landing__lock" data-citadel-lock hidden>Complete The Learning Lab to unlock the final adventure.</p>
+      </div>
+    </section>
+    <section class="citadel-stage" id="summit-of-curiosity" data-citadel-stage aria-label="Adventure 04 The Curiosity Citadel" hidden>
+      <div class="citadel-toolbar">
+        <div><p class="eyebrow">ADVENTURE 04</p><strong>The Curiosity Citadel</strong><small>Walk: A / D or arrows · Jump: Space · Interact: E · Pause: Esc</small></div>
+        <button type="button" data-citadel-close>Classic view</button>
+      </div>
+      <div class="citadel-intro" role="status"><p>THE GRAND OBSERVATORY IS SEALED.</p><strong>Restore the eight regions. Recover the knowledge.</strong></div>
+      <div class="citadel-hud" aria-label="Citadel progress">
+        <strong>THE CURIOSITY CITADEL</strong>
+        <span data-citadel-coins>Curiosity Coins 0/24</span>
+        <span data-citadel-seals>Knowledge Seals 0/8</span>
+        <span data-citadel-scrolls>Secret Scrolls 0/16</span>
+        <span data-citadel-achievements>Achievements 0/8</span>
+        <small data-citadel-region>Current Region: The Memory Archives</small>
+        <small data-citadel-quest>Quest: Speak with the Archivist.</small>
+        <div class="citadel-hud__actions">
+          <button type="button" data-citadel-map-open>EXHIBITION MAP</button>
+          <button type="button" data-citadel-journal-open>QUEST JOURNAL</button>
+        </div>
+      </div>
+      <p class="citadel-status" data-citadel-status role="status" aria-live="polite">Find the region's guide, solve its challenge and recover its Knowledge Seal.</p>
+      <div class="citadel-lock" data-citadel-lock-panel hidden>
+        <strong>The Citadel remains beyond reach.</strong>
+        <span>Complete Adventure 03 — The Learning Lab to unlock this adventure.</span>
+      </div>
+      <div class="citadel-viewport" data-citadel-viewport tabindex="0" aria-label="Playable Curiosity Citadel world">
+        <div class="citadel-world" data-citadel-world>
+          <div class="citadel-sky" aria-hidden="true"><i></i><b></b><span></span></div>
+          <div class="citadel-distant-observatory" aria-hidden="true"><span>THE GRAND OBSERVATORY</span></div>
+          <div class="citadel-zones" data-citadel-zones></div>
+          <div class="citadel-boss-arena" aria-hidden="true">
+            <span class="citadel-boss-arena__eyebrow">THE FINAL CHAMBER</span>
+            <strong>THE GRAND OBSERVATORY</strong>
+            <i></i><b></b>
+          </div>
+          <div class="citadel-boss-station" data-citadel-boss-station data-x="10520" role="img" aria-label="Final Observatory challenge station"><span>FINAL<br>TRIAL</span><b>Four Stages</b><i></i></div>
+          <div class="citadel-observatory-door" data-citadel-observatory-door data-x="10900" aria-label="Locked Grand Observatory"><span data-citadel-observatory-label>SEALED</span></div>
+          <div class="citadel-player" data-citadel-player aria-label="Student explorer" role="img">
+            <svg viewBox="0 0 100 140" aria-hidden="true">
+              <ellipse cx="50" cy="132" rx="30" ry="6" fill="#111c2c" opacity=".2"/>
+              <path d="M28 52h44l10 53H18z" fill="#f6f3eb" stroke="#26385a" stroke-width="4"/>
+              <path d="M23 104h54l-3 15H27z" fill="#718ba5"/>
+              <path d="M30 116v12M68 116v12" stroke="#26385a" stroke-width="9" stroke-linecap="round"/>
+              <path d="M25 67 11 97M75 67l14 30" stroke="#e6be9a" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="50" cy="31" r="23" fill="#e6be9a"/>
+              <path d="M27 33c-2-29 44-39 49-4-17-4-30-13-37-23-1 13-5 21-12 27z" fill="#26385a"/>
+              <circle cx="42" cy="35" r="2" fill="#111c2c"/><circle cx="59" cy="35" r="2" fill="#111c2c"/>
+              <path d="M45 45q5 4 10 0" fill="none" stroke="#9b5f57" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="citadel-ground" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="citadel-interaction" data-citadel-interaction hidden><span>[E]</span> <b data-citadel-prompt>Interact</b></div>
+      <div class="citadel-touch" aria-label="Touch game controls">
+        <div><button type="button" data-citadel-left aria-label="Move left">←</button><button type="button" data-citadel-right aria-label="Move right">→</button></div>
+        <button type="button" data-citadel-interact aria-label="Interact">E</button>
+        <button type="button" data-citadel-jump aria-label="Jump">Jump</button>
+      </div>
+      <div class="citadel-notification" data-citadel-notification role="status" aria-live="polite" hidden></div>
+      <dialog class="citadel-dialog" data-citadel-npc-dialog aria-labelledby="citadel-npc-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close conversation">Close</button></form>
+        <p class="eyebrow" data-citadel-npc-region>REGION GUIDE</p>
+        <h2 id="citadel-npc-title" data-citadel-npc-title>Citadel Guide</h2>
+        <p data-citadel-npc-dialogue></p>
+        <p class="citadel-dialog__mission" data-citadel-npc-mission></p>
+        <a class="citadel-portfolio-link" data-citadel-npc-link href="about.html" target="_blank" rel="noopener noreferrer">VIEW FULL PORTFOLIO SECTION ↗</a>
+        <button class="citadel-primary" type="button" data-citadel-npc-challenge>BEGIN REGION CHALLENGE</button>
+      </dialog>
+      <dialog class="citadel-dialog" data-citadel-challenge-dialog aria-labelledby="citadel-challenge-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close region challenge">Close</button></form>
+        <p class="eyebrow" data-citadel-challenge-region>REGION MISSION</p>
+        <h2 id="citadel-challenge-title" data-citadel-challenge-title>Restore the Knowledge</h2>
+        <p data-citadel-challenge-question></p>
+        <div class="citadel-answers" data-citadel-answers></div>
+        <div class="citadel-minigame" data-citadel-minigame-content hidden></div>
+        <p class="citadel-dialog__result" data-citadel-challenge-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="citadel-info-dialog" data-citadel-info-dialog aria-labelledby="citadel-info-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close information station">Close and return to the Citadel</button></form>
+        <p class="eyebrow" data-citadel-info-region>PORTFOLIO ARCHIVE</p>
+        <h2 id="citadel-info-title" data-citadel-info-title>Portfolio information</h2>
+        <div class="citadel-info-tools">
+          <div class="citadel-info-tabs" data-citadel-info-tabs aria-label="Information sources"></div>
+          <a data-citadel-info-link href="about.html" target="_blank" rel="noopener noreferrer">Open full page ↗</a>
+        </div>
+        <iframe class="citadel-info-frame" data-citadel-info-frame title="Complete portfolio page" loading="lazy"></iframe>
+      </dialog>
+      <dialog class="citadel-dialog citadel-boss-dialog" data-citadel-boss-dialog aria-labelledby="citadel-boss-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close final challenge">Close</button></form>
+        <p class="eyebrow">THE GRAND OBSERVATORY · FINAL CHALLENGE</p>
+        <h2 id="citadel-boss-title">The Four Trials</h2>
+        <p class="citadel-boss-progress" data-citadel-boss-progress>STAGE 1 OF 4</p>
+        <p data-citadel-boss-question></p>
+        <div class="citadel-answers" data-citadel-boss-answers></div>
+        <p class="citadel-dialog__result" data-citadel-boss-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="citadel-dialog citadel-pause" data-citadel-pause aria-label="Pause menu">
+        <form method="dialog"><p class="eyebrow">ADVENTURE 04</p><h2>The Curiosity Citadel</h2><button value="resume">Resume exploring</button><button type="button" data-citadel-return>Return to the Citadel welcome page</button></form>
+      </dialog>
+      <dialog class="citadel-map-dialog" data-citadel-map-dialog aria-labelledby="citadel-map-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close exhibition map">Close map</button></form>
+        <p class="eyebrow">THE CURIOSITY CITADEL</p>
+        <h2 id="citadel-map-title">Exhibition Map</h2>
+        <p class="citadel-map-dialog__intro">Visit an unlocked region, replay a completed mission, or open any original portfolio section at any time.</p>
+        <div class="citadel-map-cards" data-citadel-map-cards></div>
+        <p class="citadel-dialog__result" data-citadel-map-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="citadel-dialog citadel-journal-dialog" data-citadel-journal-dialog aria-labelledby="citadel-journal-title">
+        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close quest journal">Close journal</button></form>
+        <p class="eyebrow">ADVENTURER'S LOG</p>
+        <h2 id="citadel-journal-title">Quest Journal</h2>
+        <div class="citadel-journal-content" data-citadel-journal-content></div>
+      </dialog>
+      <dialog class="citadel-ending" data-citadel-ending aria-labelledby="citadel-ending-title">
+        <div class="citadel-ending__stars" aria-hidden="true"></div>
+        <p class="eyebrow">THE GRAND OBSERVATORY RESTORED</p>
+        <h2 id="citadel-ending-title">THE CURIOSITY CITADEL RESTORED</h2>
+        <p class="citadel-ending__line">FOUR ADVENTURES. COUNTLESS DISCOVERIES. ONE JOURNEY.</p>
+        <p class="citadel-ending__complete">YOUR JOURNEY IS COMPLETE.</p>
+        <div class="citadel-ending__actions">
+          <a class="citadel-primary" href="index.html">EXPLORE MY PORTFOLIO</a>
+          <a class="citadel-primary citadel-primary--quiet" href="index.html?adventure=01#launch-meadow">REPLAY ADVENTURES</a>
+          <a class="citadel-primary citadel-primary--quiet" href="adventure-04.html?adventure=04&amp;replay=1#summit-of-curiosity">EXPLORE THE CITADEL AGAIN</a>
+        </div>
+      </dialog>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adventure 03 — The Learning Lab</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="game/css/learning-lab.css">
+  <script src="js/site.js" defer></script>
+  <script type="module" src="game/adventure-03.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="learning-stage" id="learning-lab" aria-label="Adventure 03 The Learning Lab" hidden>
+      <div class="learning-toolbar">
+        <div><p class="eyebrow">Adventure 03</p><strong>The Learning Lab</strong><small>Move: A / D or arrows · Jump: Space · Interact: E</small></div>
+        <button type="button" data-learning-close>Classic view</button>
+      </div>
+      <div class="learning-lock" data-learning-lock hidden><strong>Adventure 03 is locked</strong><span>Complete The Inventor's Workshop to unlock The Learning Lab.</span></div>
+      <div class="learning-intro" role="status"><p>Collect Data → Find Patterns → Train a Model → Make Predictions</p><strong>Welcome to The Learning Lab.</strong></div>
+      <div class="learning-hud" aria-label="Learning Lab progress">
+        <strong>ADVENTURE 03 · THE LEARNING LAB</strong>
+        <span data-learning-data-progress>DATA COLLECTED 0/5</span>
+        <small data-learning-stage>STAGE 1 · COLLECT DATA</small>
+      </div>
+      <p class="learning-status" data-learning-status role="status" aria-live="polite">Find the glowing data tokens along the lab floor.</p>
+      <div class="learning-viewport" tabindex="0" aria-label="Playable futuristic research laboratory">
+        <div class="learning-world">
+          <div class="learning-sun" aria-hidden="true"></div>
+          <div class="learning-wall" aria-hidden="true"></div>
+          <div class="learning-window" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-screen learning-screen--one" aria-hidden="true"><span>DATA</span><i></i><b></b></div>
+          <div class="learning-screen learning-screen--two" aria-hidden="true"><span>MODEL</span><i></i><b></b></div>
+          <div class="learning-screen learning-screen--three" aria-hidden="true"><span>PREDICT</span><i></i><b></b></div>
+          <div class="learning-desk learning-desk--one" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-desk learning-desk--two" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-desk learning-desk--three" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-solar-array" aria-hidden="true"><i></i><b></b><span></span></div>
+          <div class="learning-turbine learning-turbine--one" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-turbine learning-turbine--two" aria-hidden="true"><i></i><b></b></div>
+          <div class="learning-platform learning-platform--one" aria-hidden="true"></div>
+          <div class="learning-platform learning-platform--two" aria-hidden="true"></div>
+          <div class="learning-token" data-learning-token="learning-data-01" data-x="340" role="img" aria-label="Glowing data token 1"></div>
+          <div class="learning-token" data-learning-token="learning-data-02" data-x="500" role="img" aria-label="Glowing data token 2"></div>
+          <div class="learning-token" data-learning-token="learning-data-03" data-x="660" role="img" aria-label="Glowing data token 3"></div>
+          <div class="learning-token" data-learning-token="learning-data-04" data-x="820" role="img" aria-label="Glowing data token 4"></div>
+          <div class="learning-token" data-learning-token="learning-data-05" data-x="980" role="img" aria-label="Glowing data token 5"></div>
+          <div class="learning-station learning-station--pattern" data-pattern-station data-x="1190" role="img" aria-label="Find Patterns computer station"><span>PATTERN</span><b>Examples</b><i></i></div>
+          <div class="learning-station learning-station--training" data-training-station data-x="1530" role="img" aria-label="Model Training computer station"><span>MODEL</span><b>Training</b><i></i></div>
+          <div class="learning-station learning-station--prediction" data-prediction-station data-x="1870" role="img" aria-label="Prediction computer station"><span>TEST</span><b>Predict</b><i></i></div>
+          <div class="learning-exit" data-learning-exit aria-label="Locked Learning Lab exit"><span data-learning-exit-label>LOCKED</span></div>
+          <div class="learning-companion companion-robot" aria-label="Companion robot" role="img">
+            <svg viewBox="0 0 90 100" aria-hidden="true"><g class="robot-antenna"><path d="M45 22V8" fill="none" stroke="#111c2c" stroke-width="5"/><circle cx="45" cy="7" r="6" fill="#f6c453"/></g><g class="robot-body"><rect x="18" y="30" width="54" height="48" rx="18" fill="#dce5ec" stroke="#111c2c" stroke-width="5"/><rect x="25" y="40" width="40" height="24" rx="10" fill="#111c2c"/><circle cx="37" cy="52" r="5" fill="#5eead4"/><circle cx="53" cy="52" r="5" fill="#5eead4"/></g><g class="robot-feet"><ellipse cx="31" cy="84" rx="12" ry="7" fill="#718ba5"/><ellipse cx="59" cy="84" rx="12" ry="7" fill="#718ba5"/></g></svg>
+          </div>
+          <div class="learning-player" aria-label="Student character" role="img">
+            <svg viewBox="0 0 100 140" aria-hidden="true">
+              <ellipse cx="50" cy="132" rx="30" ry="6" fill="#111c2c" opacity=".2"/>
+              <path d="M28 52h44l10 53H18z" fill="#f6f3eb" stroke="#26385a" stroke-width="4"/>
+              <path d="M23 104h54l-3 15H27z" fill="#718ba5"/>
+              <path d="M30 116v12M68 116v12" stroke="#26385a" stroke-width="9" stroke-linecap="round"/>
+              <path d="M25 67 11 97M75 67l14 30" stroke="#e6be9a" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="50" cy="31" r="23" fill="#e6be9a"/>
+              <path d="M27 33c-2-29 44-39 49-4-17-4-30-13-37-23-1 13-5 21-12 27z" fill="#26385a"/>
+              <circle cx="42" cy="35" r="2" fill="#111c2c"/><circle cx="59" cy="35" r="2" fill="#111c2c"/>
+              <path d="M45 45q5 4 10 0" fill="none" stroke="#9b5f57" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="learning-ground" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="learning-interaction" data-learning-interaction hidden><span>[E]</span> <b data-learning-prompt>Interact</b></div>
+      <div class="learning-touch" aria-label="Touch game controls">
+        <div><button type="button" data-learning-left aria-label="Move left">←</button><button type="button" data-learning-right aria-label="Move right">→</button></div>
+        <button type="button" data-learning-interact aria-label="Interact">E</button>
+        <button type="button" data-learning-jump aria-label="Jump">Jump</button>
+      </div>
+      <dialog class="learning-dialog" data-pattern-panel aria-labelledby="pattern-title">
+        <form method="dialog"><button type="submit" aria-label="Close pattern challenge">Close</button></form>
+        <p class="eyebrow">Stage 2 · Find Patterns</p>
+        <h2 id="pattern-title">Solar energy examples</h2>
+        <table class="learning-table"><thead><tr><th scope="col">Sunlight</th><th scope="col">Solar Energy</th></tr></thead><tbody><tr><td>High</td><td>High</td></tr><tr><td>Medium</td><td>Medium</td></tr><tr><td>Low</td><td>Low</td></tr></tbody></table>
+        <p>What pattern can you identify?</p>
+        <div class="learning-answers"><button type="button" data-pattern-answer="positive">More sunlight generally means more solar energy.</button><button type="button" data-pattern-answer="negative">More sunlight means less solar energy.</button><button type="button" data-pattern-answer="none">Sunlight has no relationship with solar energy.</button></div>
+        <p data-pattern-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="learning-dialog" data-training-panel aria-labelledby="training-title">
+        <form method="dialog"><button type="submit" aria-label="Close model training">Close</button></form>
+        <p class="eyebrow">Stage 3 · Train a Model</p>
+        <h2 id="training-title">MODEL TRAINING</h2>
+        <p>Training examples</p>
+        <table class="learning-table"><thead><tr><th scope="col">Sunlight</th><th scope="col">Solar Energy</th></tr></thead><tbody><tr><td>High</td><td>High</td></tr><tr><td>Medium</td><td>Medium</td></tr><tr><td>Low</td><td>Low</td></tr></tbody></table>
+        <button class="learning-primary" type="button" data-train-model>TRAIN MODEL</button>
+        <progress class="learning-progress" data-training-progress max="100" value="0" aria-label="Model training progress"></progress>
+        <p data-training-result role="status" aria-live="polite">The model is ready to study the examples.</p>
+      </dialog>
+      <dialog class="learning-dialog" data-prediction-panel aria-labelledby="prediction-title">
+        <form method="dialog"><button type="submit" aria-label="Close prediction challenge">Close</button></form>
+        <p class="eyebrow">Stage 4 · Make a Prediction</p>
+        <h2 id="prediction-title">New scenario</h2>
+        <p>Today has HIGH sunlight. What would the model predict?</p>
+        <div class="learning-answers"><button type="button" data-prediction-answer="high">High solar energy.</button><button type="button" data-prediction-answer="low">Low solar energy.</button><button type="button" data-prediction-answer="none">No solar energy.</button></div>
+        <p data-prediction-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="learning-dialog learning-discovery" data-research-discovery aria-labelledby="discovery-title">
+        <form method="dialog"><button type="submit" aria-label="Close research discovery">Close</button></form>
+        <p class="eyebrow">Research discovery</p>
+        <h2 id="discovery-title">MACHINE LEARNING FOR RENEWABLE ENERGY</h2>
+        <p>Machine learning can analyse historical data, identify patterns and help predict renewable-energy generation and storage requirements.</p>
+        <a href="research.html#tomorrow">Optimizing Energy Efficiency in the Era of Climate Change Using Machine Learning ↗</a>
+        <form method="dialog"><button class="learning-primary" type="submit">Continue exploring</button></form>
+      </dialog>
+      <dialog class="learning-dialog learning-completion" data-learning-completion aria-labelledby="learning-completion-title">
+        <form method="dialog"><button class="learning-close" type="submit" aria-label="Close completion panel">Close</button></form>
+        <p class="eyebrow">ADVENTURE 03 COMPLETED</p>
+        <h2 id="learning-completion-title">ADVENTURE 03 COMPLETED</h2>
+        <p class="learning-completion__subtitle">FROM DATA TO DISCOVERY</p>
+        <p>You learned. You discovered. You predicted.</p>
+        <p>But every answer leads to another question. Your final adventure awaits.</p>
+        <button class="learning-primary" type="button" data-learning-continue>CONTINUE TO ADVENTURE 04 →</button>
+        <p class="learning-completion__destination">THE SUMMIT OF CURIOSITY</p>
+        <p class="learning-completion__save-result" data-learning-completion-result role="status" aria-live="polite"></p>
+      </dialog>
+      <dialog class="learning-dialog learning-pause" data-learning-pause aria-label="Pause menu">
+        <form method="dialog"><p class="eyebrow">Adventure 03</p><h2>The Learning Lab</h2><button value="resume">Resume</button><button type="button" data-learning-classic>Return to normal website</button></form>
+      </dialog>
+    </section>
+  </main>
+</body>
+</html>

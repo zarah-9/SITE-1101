@@ -22,8 +22,6 @@
 .photo-button:hover img{filter:brightness(.94)}
 .video-section{display:grid;grid-template-columns:.5fr 1.5fr;gap:1rem 2rem;align-items:start;padding-top:1.2rem;border-top:1px solid var(--line)}
 .video-section h3{font-family:var(--serif);font-size:1.8rem}
-.video-card{aspect-ratio:16/8;min-height:280px;background:var(--navy)}
-.video-card iframe{width:100%;height:100%;border:0}
 .video-fallback{grid-column:2;font-size:.85rem;color:var(--muted)}
 .video-fallback a{text-underline-offset:.2em}
 .project-grid--text-only{min-height:400px}
@@ -31,4 +29,4 @@
 .robotics-note span{grid-row:span 2;font-family:var(--serif);font-size:6rem;color:var(--champagne);line-height:1}
 .robotics-note p{font-family:var(--serif);font-size:1.6rem}
 .robotics-note small{color:var(--muted)}
-@media(max-width:700px){.project-grid{grid-template-columns:1fr}.video-section{grid-template-columns:1fr}.video-card{aspect-ratio:16/10}.video-fallback{grid-column:1}.robotics-note{grid-template-columns:auto 1fr}}
+@media(max-width:700px){.project-grid{grid-template-columns:1fr}.video-section{grid-template-columns:1fr}.video-fallback{grid-column:1}.robotics-note{grid-template-columns:auto 1fr}}

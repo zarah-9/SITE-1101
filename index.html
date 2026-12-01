@@ -12,8 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="assets/css/adventure.css">
+  <link rel="stylesheet" href="game/css/game.css">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script type="module" src="game/js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -53,6 +56,97 @@
           <figcaption><span>Zahra Baghirzade</span><span>Profile</span></figcaption>
         </figure>
       </div>
+    </section>
+
+    <section class="adventure-stage" id="launch-meadow" aria-label="Launch Meadow adventure prototype" hidden>
+      <div class="adventure-toolbar">
+        <div>
+          <p class="eyebrow">Launch Meadow</p>
+          <p class="adventure-toolbar__tip">Move: A / D or arrow keys · Jump: Space</p>
+        </div>
+        <button class="adventure-close" type="button" aria-label="Return to Classic Mode">Classic view</button>
+      </div>
+      <div class="game-intro" role="status"><p>Every great idea begins somewhere.</p><strong>Welcome to Launch Meadow.</strong></div>
+      <div class="game-hud" aria-label="Adventure status">
+        <div class="game-hud__brand"><span>ADVENTURE 01</span><strong>LAUNCH MEADOW</strong></div>
+        <div class="game-hud__mission"><span>Explore Launch Meadow</span><b data-game-coins aria-live="polite" aria-atomic="true">Coins 0 / 9</b><b data-game-discoveries>Discoveries 0 / 3</b></div>
+        <div class="game-hud__xp"><span>LV <b data-game-level>01</b></span><i><b data-game-xp-bar></b></i><strong data-game-xp>0 XP</strong></div>
+      </div>
+      <div class="adventure-viewport" tabindex="0" aria-label="Playable Launch Meadow scene">
+        <div class="adventure-world">
+          <div class="sky-sun" aria-hidden="true"></div>
+          <div class="cloud cloud--one" aria-hidden="true"></div>
+          <div class="cloud cloud--two" aria-hidden="true"></div>
+          <div class="hill hill--far" aria-hidden="true"></div>
+          <div class="hill hill--near" aria-hidden="true"></div>
+          <div class="meadow-tree" aria-hidden="true"><span></span><i></i></div>
+          <div class="meadow-sign" aria-hidden="true"><b>01</b><span>Launch Meadow</span></div>
+          <div class="adventure-coin" data-coin="launch-coin-01" data-x="330" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-02" data-x="610" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-03" data-x="760" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-04" data-x="1060" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-05" data-x="1170" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-06" data-x="1450" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-07" data-x="1520" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-08" data-x="1590" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="adventure-coin" data-coin="launch-coin-09" data-x="1660" data-y="96" role="img" aria-label="Gold coin"></div>
+          <button class="meadow-discovery discovery--logic" type="button" data-discovery="logic-gates" data-x="430" aria-label="Discover Building the Logic Gates"><span>01</span><b>Logic Gates</b></button>
+          <button class="meadow-discovery discovery--hour-ai" type="button" data-discovery="hour-ai" data-x="900" aria-label="Discover Hour of AI"><span>02</span><b>Hour of AI</b></button>
+          <button class="meadow-discovery discovery--robotics" type="button" data-discovery="robotics" data-x="1280" aria-label="Discover Robotics"><span>03</span><b>Robotics</b></button>
+          <div class="companion-robot" aria-label="Companion robot" role="img">
+            <svg viewBox="0 0 90 100" aria-hidden="true">
+              <g class="robot-antenna"><path d="M45 22V8" fill="none" stroke="#111c2c" stroke-width="5"/><circle cx="45" cy="7" r="6" fill="#f6c453"/></g>
+              <g class="robot-body"><rect x="18" y="30" width="54" height="48" rx="18" fill="#dce5ec" stroke="#111c2c" stroke-width="5"/><rect x="25" y="40" width="40" height="24" rx="10" fill="#111c2c"/><circle cx="37" cy="52" r="5" fill="#5eead4"/><circle cx="53" cy="52" r="5" fill="#5eead4"/><path d="M37 68h16" stroke="#718ba5" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="robot-feet"><ellipse cx="31" cy="84" rx="12" ry="7" fill="#718ba5"/><ellipse cx="59" cy="84" rx="12" ry="7" fill="#718ba5"/></g>
+            </svg>
+          </div>
+          <div class="adventure-gate" aria-label="Adventure gate" role="img"><span></span><b>02</b></div>
+          <div class="student-character" aria-label="Student character" role="img">
+            <svg viewBox="0 0 170 220" aria-hidden="true">
+              <g class="character-shadow"><ellipse cx="85" cy="205" rx="48" ry="9"/></g>
+              <g class="character-hair-back"><path d="M48 58c0-34 18-49 43-49 28 0 47 19 43 56l-10 35H56z" fill="#26385a"/></g>
+              <g class="character-leg character-leg--left"><path d="M72 143c-4 19-5 42-1 54h24l1-56z" fill="#718ba5"/><path d="M68 196h28l8 11H58z" fill="#111c2c"/></g>
+              <g class="character-leg character-leg--right"><path d="M101 143c8 18 13 40 13 54H92l-3-57z" fill="#91a9be"/><path d="M91 196h27l9 11H82z" fill="#111c2c"/></g>
+              <g class="character-body"><path d="M58 78c12-9 43-9 58 2l8 69H48z" fill="#f6f3eb"/><path d="M48 149h76l-5 18H53z" fill="#bba88a"/><path d="M92 82l2 66H66l5-66z" fill="#dce5ec"/><rect x="70" y="116" width="36" height="34" rx="3" fill="#111c2c"/><path d="M76 122h24v21H76z" fill="#718ba5"/></g>
+              <g class="character-arm character-arm--left"><path d="M55 91c-14 12-22 31-28 48l16 7c9-14 18-27 27-39z" fill="#e6be9a"/><path d="M26 139l16 7-5 13-20-8z" fill="#111c2c"/></g>
+              <g class="character-arm character-arm--right"><path d="M116 92c13 12 19 29 23 46l-15 8c-7-15-13-26-21-38z" fill="#e6be9a"/><path d="M124 145l15-8 7 13-17 9z" fill="#111c2c"/></g>
+              <g class="character-neck"><rect x="72" y="66" width="28" height="24" rx="12" fill="#e6be9a"/></g>
+              <g class="character-head"><ellipse cx="84" cy="52" rx="38" ry="43" fill="#e6be9a"/><path d="M47 54c-2-25 10-43 35-47 25-4 44 12 43 38-17-8-31-18-40-29-8 17-21 31-38 38z" fill="#26385a"/><path d="M50 51c8-3 15-9 20-18" fill="none" stroke="#26385a" stroke-width="7" stroke-linecap="round"/><ellipse cx="70" cy="57" rx="3" ry="4" fill="#111c2c"/><ellipse cx="99" cy="57" rx="3" ry="4" fill="#111c2c"/><path d="M78 71c5 4 11 4 16 0" fill="none" stroke="#9b5f57" stroke-width="2.5" stroke-linecap="round"/></g>
+              <g class="character-notebook"><rect x="104" y="119" width="27" height="38" rx="3" transform="rotate(8 104 119)" fill="#f6c453"/><path d="M109 126h16M109 133h16M109 140h11" stroke="#111c2c" stroke-width="2"/></g>
+            </svg>
+          </div>
+          <div class="meadow-ground" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="touch-controls" aria-label="Touch game controls">
+        <div><button type="button" data-game-left aria-label="Move left">←</button><button type="button" data-game-right aria-label="Move right">→</button></div>
+        <button type="button" data-game-run aria-label="Run">Run</button>
+        <button type="button" data-game-interact aria-label="Interact">E</button>
+        <button type="button" data-game-jump aria-label="Jump">Jump</button>
+      </div>
+      <div class="meadow-interaction" data-meadow-interaction hidden><span>[E]</span> <b>Explore</b></div>
+      <dialog class="meadow-discovery-panel" data-discovery-panel aria-label="Discovery information">
+        <form method="dialog"><button aria-label="Close discovery">Close</button></form>
+        <p class="eyebrow" data-panel-eyebrow>Discovery</p>
+        <h2 data-panel-title></h2>
+        <p data-panel-description></p>
+        <a data-panel-link href="#">Open portfolio section</a>
+      </dialog>
+      <dialog class="adventure-completion" data-completion-panel aria-labelledby="completion-title">
+        <button class="adventure-completion__close" type="button" data-completion-close aria-label="Close completion panel">Close</button>
+        <p class="eyebrow">ADVENTURE 01 COMPLETED</p>
+        <h2 id="completion-title">ADVENTURE 01 COMPLETED</h2>
+        <p class="adventure-completion__quote">Every discovery opens a new possibility.</p>
+        <button class="adventure-completion__continue" type="button" data-completion-continue>CONTINUE TO ADVENTURE 02 →</button>
+      </dialog>
+      <dialog class="game-pause" aria-label="Pause menu">
+        <form method="dialog">
+          <p class="eyebrow">Adventure 01</p><h2>Launch Meadow</h2>
+          <button value="resume">Resume</button>
+          <button type="button" data-game-controls>Controls</button>
+          <button type="button" data-game-classic>Return to normal portfolio</button>
+        </form>
+      </dialog>
     </section>
 
     <section class="featured" id="featured">
