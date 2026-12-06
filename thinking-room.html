@@ -1,7 +1,177 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thinking Room — Zahra Baghirzade</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/thinking.css"><script src="js/gamification.js" defer></script><script src="js/thinking.js" defer></script><script src="js/site.js" defer></script></head>
-<body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a><div class="explorer-chip"><span>LV <b data-explorer-level>01</b></span><span class="explorer-chip__xp"><i data-xp-bar></i></span><b data-xp>0 XP</b></div><button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="site-nav"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li><li><a href="thinking-room.html" aria-current="page">Thinking Room</a></li></ul></nav></div></header>
-<main id="content"><header class="thinking-head"><div class="wrap"><p class="eyebrow">The Thinking Room</p><h1>A small problem.<br><em>A long line of thought.</em></h1></div></header>
-<section class="challenge"><div class="wrap challenge-grid"><aside><p class="eyebrow">Challenge 01 · Infinite series</p><div class="challenge-number">01</div></aside><article><h2>The Basel Problem</h2><p class="series">1 + <span>1</span><sup>1/4</sup> + <span>1</span><sup>1/9</sup> + <span>1</span><sup>1/16</sup> + …</p><p>Which value does this infinite series approach?</p><form id="basel-form"><fieldset><legend class="visually-hidden">Choose an answer</legend><label><input type="radio" name="answer" value="2"><span>2</span></label><label><input type="radio" name="answer" value="pi2"><span>π² / 6</span></label><label><input type="radio" name="answer" value="e"><span>e</span></label><label><input type="radio" name="answer" value="sqrt2"><span>√2</span></label></fieldset><button class="button" type="submit">Check answer</button><button class="button button--ghost" id="hint-button" type="button">Show hint</button></form><p id="hint" class="hint" hidden>This series is the sum of the reciprocals of the squares: Σ 1/n².</p><p id="feedback" class="feedback" role="status"></p></article></div></section>
-<section class="challenge"><div class="wrap challenge-grid"><aside><p class="eyebrow">Challenge 02 · Probability · Geometry</p><div class="challenge-number">02</div></aside><article><h2>Buffon's Needle Problem</h2><p>A needle of length L is randomly dropped onto a floor containing parallel lines spaced a distance d apart, where L ≤ d. What is the probability that the needle crosses one of the lines?</p><form id="buffon-form"><fieldset><legend class="visually-hidden">Choose an answer</legend><label><input type="radio" name="answer" value="l-d"><span>L/d</span></label><label><input type="radio" name="answer" value="correct"><span>2L/(πd)</span></label><label><input type="radio" name="answer" value="l-2d"><span>L/(2d)</span></label><label><input type="radio" name="answer" value="pi-l-2d"><span>πL/(2d)</span></label></fieldset><button class="button" type="submit">Check answer</button><button class="button button--ghost" id="buffon-hint-button" type="button">Show hint</button></form><p id="buffon-hint" class="hint" hidden>Consider the needle's angle and its distance from the nearest parallel line. The probability involves averaging over all possible orientations.</p><p id="buffon-feedback" class="feedback" role="status"></p></article></div></section>
-<section class="challenge"><div class="wrap challenge-grid"><aside><p class="eyebrow">Challenge 03 · Conditional probability</p><div class="challenge-number">03</div></aside><article><h2>The Monty Hall Problem</h2><p>You are playing a game with three doors. Behind one door is a car, and behind the other two are goats. You choose one door. The host, who knows where the car is, opens one of the other doors to reveal a goat. You may now switch to the remaining unopened door. What should you do to maximize your probability of winning?</p><form id="monty-form"><fieldset><legend class="visually-hidden">Choose an answer</legend><label><input type="radio" name="answer" value="stay-half"><span>Stay — the probability is 1/2</span></label><label><input type="radio" name="answer" value="correct"><span>Switch — the probability is 2/3</span></label><label><input type="radio" name="answer" value="stay-two-thirds"><span>Stay — the probability is 2/3</span></label><label><input type="radio" name="answer" value="either"><span>Both outcomes have probability 1/2</span></label></fieldset><button class="button" type="submit">Check answer</button><button class="button button--ghost" id="monty-hint-button" type="button">Show hint</button></form><p id="monty-hint" class="hint" hidden>Think about your original choice. What was the probability that you chose the car before the host opened a door? The host's action gives you information.</p><p id="monty-feedback" class="feedback" role="status"></p></article></div></section></main>
-<footer class="site-footer"><div class="wrap footer__grid"><div><p class="footer__name">Zahra Baghirzade</p><p>The Curiosity Project</p></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="thinking-room.html">Thinking Room</a></nav><div class="footer__meta"><a href="https://github.com/zarah-9/SITE-1101">GitHub ↗</a><p>© <span data-year></span></p></div></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thinking Room — Zahra Baghirzade</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/thinking.css?v=buffon-math-500-20261205">
+  <script src="js/gamification.js" defer></script>
+  <script src="js/thinking.js?v=buffon-math-500-20261205" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
+      <div class="explorer-chip"><span>LV <b data-explorer-level>01</b></span><span class="explorer-chip__xp"><i data-xp-bar></i></span><b data-xp>0 XP</b></div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li><li><a href="thinking-room.html" aria-current="page">Thinking Room</a></li>
+          <li class="adventure-menu"><details><summary>Adventures</summary><ul class="adventure-menu__list">
+            <li><a href="index.html?adventure=01#launch-meadow">Adventure 01 · Launch Meadow</a></li>
+            <li><a href="projects.html?adventure=02#inventors-workshop">Adventure 02 · Inventor's Workshop</a></li>
+            <li><a href="adventure-03.html?adventure=03#learning-lab">Adventure 03 · Learning Lab</a></li>
+            <li><a href="adventure-04.html?adventure=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
+          </ul></details></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <header class="thinking-head">
+      <div class="wrap"><p class="eyebrow">The Thinking Room</p><h1>Enter the<br><em>Forgotten Chamber.</em></h1><p>Explore three mathematical worlds. Move through each one, experiment, and discover the solution by playing.</p></div>
+    </header>
+    <section class="thinking-game wrap" aria-label="Playable Thinking Room">
+      <div class="thinking-hud">
+        <div><span class="thinking-kicker">Chamber keys</span><strong data-key-count>0 / 3</strong></div>
+        <p data-objective role="status">Choose any of the three open doors to begin.</p>
+        <button class="button button--ghost" type="button" data-ambient aria-pressed="false">Ambient tone: off</button>
+        <button class="button button--ghost" type="button" data-reset-all>Restart Thinking Room</button>
+      </div>
+
+      <section class="thinking-scene hub-scene" data-scene="hub" aria-labelledby="hub-title">
+        <div class="scene-heading"><div><p class="eyebrow">Opening scene</p><h2 id="hub-title">The Forgotten Chamber</h2></div><p>Three open doors. Choose the mathematical idea you want to explore.</p></div>
+        <div class="world-viewport hub-viewport" data-hub-viewport tabindex="0" aria-label="Forgotten Chamber; move with arrow keys or A and D">
+          <div class="hub-world" data-hub-world>
+            <div class="hub-arch arch-one"></div><div class="hub-arch arch-two"></div><div class="hub-arch arch-three"></div>
+            <button type="button" class="chamber-door door-basel" data-hub-door="basel" data-x="250"><span>01</span><b>The Sum Engine</b><small>Basel Problem</small><i data-door-lock="basel">OPEN</i></button>
+            <button type="button" class="chamber-door door-buffon" data-hub-door="buffon" data-x="650"><span>02</span><b>The Needle Floor</b><small>Buffon's Needle</small><i data-door-lock="buffon">OPEN</i></button>
+            <button type="button" class="chamber-door door-monty" data-hub-door="monty" data-x="1050"><span>03</span><b>The Three Doors</b><small>Monty Hall</small><i data-door-lock="monty">OPEN</i></button>
+            <div class="hub-plinth"></div>
+            <div class="thinking-player" data-player aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <p><b>Move:</b> ← → or A / D &nbsp; <b>Jump:</b> Space / ↑ &nbsp; <b>Enter a nearby door:</b> E / ↑</p>
+          <div class="touch-controls" aria-label="Movement controls"><button type="button" data-move="-1" aria-label="Move left">←</button><button type="button" data-jump aria-label="Jump">↑</button><button type="button" data-interact aria-label="Enter nearby chamber">E</button><button type="button" data-move="1" aria-label="Move right">→</button></div>
+        </div>
+        <p class="scene-message" data-hub-message role="status">All three doors are open. Walk to any one and press E.</p>
+        <button class="button button--ghost hub-hall-button" type="button" data-hub-hall hidden>Enter the Hall of Discovery</button>
+      </section>
+
+      <section class="thinking-scene game-scene" data-scene="basel" aria-labelledby="basel-title" hidden>
+        <div class="scene-heading"><div><p class="eyebrow">Chamber 01 · The Staircase</p><h2 id="basel-title">The Basel Problem</h2></div><button class="button button--ghost" type="button" data-exit-chamber>Return to the Forgotten Chamber</button></div>
+        <p class="scene-intro">Climb the staircase and touch each glowing term in order. Watch the Sum Engine add the real value of every reciprocal square.</p>
+        <div class="basel-hud">
+          <div><span>Terms collected</span><strong data-term-count>0 / 12</strong></div>
+          <div><span>Running sum</span><strong data-running-sum>0.000000</strong></div>
+          <div><span>Next term</span><strong data-next-term>1 / 1²</strong></div>
+          <div class="convergence"><span>Approaching π² / 6</span><strong data-limit-distance>0.0%</strong><i><b data-convergence-bar></b></i></div>
+        </div>
+        <div class="world-viewport basel-viewport" data-basel-viewport tabindex="0" aria-label="Basel staircase platform game">
+          <div class="basel-world" data-basel-world>
+            <div class="basel-sky"></div>
+            <div class="term-platforms" data-term-platforms></div>
+            <div class="term-tiles" data-term-tiles></div>
+            <div class="symbol-tokens" data-symbol-tokens></div>
+            <button type="button" class="equation-gate" data-equation-gate aria-label="Final gate"><span>SUM ENGINE</span><b>FINAL GATE</b><small>12 terms required</small></button>
+            <div class="thinking-player" data-player aria-hidden="true"></div>
+            <div class="basel-ground"></div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <p><b>Move:</b> ← → or A / D &nbsp; <b>Jump:</b> Space / ↑ &nbsp; <b>Interact:</b> E</p>
+          <div class="touch-controls" aria-label="Basel staircase controls"><button type="button" data-move="-1" aria-label="Move left">←</button><button type="button" data-jump aria-label="Jump">↑</button><button type="button" data-interact aria-label="Interact">E</button><button type="button" data-move="1" aria-label="Move right">→</button></div>
+        </div>
+        <p class="scene-message" data-basel-message role="status">The staircase is built from the sequence 1/n².</p>
+        <div class="equation-panel" data-equation-panel hidden>
+          <div><p class="eyebrow">At the summit</p><h3>Assemble the limit</h3><p>Collect the three symbols from the summit, then place them in the slots to reveal the exact sum.</p></div>
+          <div class="equation-slots" data-equation-slots>
+            <button type="button" data-equation-slot="0" aria-label="First equation slot">?</button><button type="button" data-equation-slot="1" aria-label="Second equation slot">?</button><button type="button" data-equation-slot="2" aria-label="Third equation slot">?</button>
+          </div>
+          <div class="symbol-inventory" data-symbol-inventory aria-label="Collected equation symbols"></div>
+          <p class="scene-message" data-equation-message role="status">Choose an empty slot, then place one of your carried symbols.</p>
+          <button class="button button--ghost" type="button" data-clear-equation>Clear slots</button>
+        </div>
+      </section>
+
+      <section class="thinking-scene game-scene" data-scene="buffon" aria-labelledby="buffon-title" hidden>
+        <div class="scene-heading"><div><p class="eyebrow">Chamber 02 · Probability and geometry</p><h2 id="buffon-title">Buffon's Needle</h2></div><button class="button button--ghost" type="button" data-exit-chamber>Return to the Forgotten Chamber</button></div>
+        <p class="scene-intro">Batches randomize needle centers uniformly across valid horizontal positions and line-spacing intervals, with orientations uniformly sampled from 0° to 180°. Needle length L = 2 units; line spacing d = 3 units. Run exactly 500 trials and compare the results with theory.</p>
+        <div class="buffon-hud">
+          <div><span>Trials / target</span><strong data-buffon-trials>0 / 500</strong></div><div><span>Crossings</span><strong data-buffon-crossings>0</strong></div><div><span>Experimental crossing probability</span><strong data-buffon-probability>—</strong></div>
+          <div><span>Theoretical crossing probability</span><strong data-buffon-theoretical-probability>—</strong></div>
+          <div><span>Experimental π estimate</span><strong data-pi-estimate>—</strong></div>
+        </div>
+        <div class="buffon-controls">
+          <label>Launcher position (single drop) <input type="range" min="5" max="95" value="50" data-launch-position><output data-position-output>50%</output></label>
+          <label>Angle offset <input type="range" min="-45" max="45" value="0" data-angle-offset><output data-angle-output>0°</output></label>
+          <button class="button" type="button" data-drop-needle>Drop one needle</button>
+          <button class="button button--ghost" type="button" data-batch-needles>Run 100-trial batch</button>
+          <button class="button button--ghost" type="button" data-replay-room="buffon">Reset this experiment</button>
+        </div>
+        <div class="buffon-floor" data-buffon-floor aria-label="Needles falling across parallel lines">
+          <div class="buffon-lines"></div>
+          <span class="floor-label">Randomized needle drops</span>
+        </div>
+        <div class="buffon-analysis">
+          <div><h3>Live experiment</h3><p data-buffon-message role="status">Run exactly 500 trials, then compare the experimental crossing probability and π estimate with their theoretical values.</p><p class="equation">P(crossing) = 2L / (πd) &nbsp; · &nbsp; π ≈ 2LN / (dC)</p></div>
+          <div><h3>Estimate history</h3><div class="estimate-chart" data-estimate-chart aria-label="Graph of recent estimates"></div><p class="chart-caption">Each mark shows the estimate after a trial batch.</p></div>
+        </div>
+        <aside class="buffon-discovery" data-buffon-discovery aria-labelledby="buffon-discovery-title" hidden>
+          <p class="eyebrow">The final discovery</p>
+          <h3 id="buffon-discovery-title">π ≈ 3.14159</h3>
+          <p>Probability can reveal mathematical constants through random experiments. With more trials, experimental probabilities and the π estimate tend to get closer to their theoretical values, although random variation means each run can differ. This experiment used 500 trials.</p>
+          <p class="buffon-discovery__note">The experiment gives an estimate, not the exact value. Reference value: π ≈ 3.14159265.</p>
+          <dl class="buffon-discovery__metrics">
+            <div><dt>Trials</dt><dd data-buffon-final-trials>—</dd></div>
+            <div><dt>Crossings</dt><dd data-buffon-final-crossings>—</dd></div>
+            <div><dt>Experimental crossing probability</dt><dd data-buffon-final-probability>—</dd></div>
+            <div><dt>Theoretical crossing probability</dt><dd data-buffon-final-theoretical-probability>—</dd></div>
+            <div><dt>Experimental π estimate</dt><dd data-buffon-final-estimate>—</dd></div>
+          </dl>
+          <p class="buffon-discovery__comparison" data-buffon-final-comparison role="status"></p>
+          <button class="button button--ghost" type="button" data-buffon-return>Return to the three doors</button>
+        </aside>
+      </section>
+
+      <section class="thinking-scene game-scene" data-scene="monty" aria-labelledby="monty-title" hidden>
+        <div class="scene-heading"><div><p class="eyebrow">Chamber 03 · Conditional probability</p><h2 id="monty-title">The Three Doors</h2></div><button class="button button--ghost" type="button" data-exit-chamber>Return to the Forgotten Chamber</button></div>
+        <p class="scene-intro">A prize is hidden behind one door. Choose physically, watch the host reveal an empty door, then move to your final choice.</p>
+        <div class="monty-scoreboard">
+          <div><span>Rounds</span><strong data-monty-rounds>0</strong></div><div><span>Stay wins</span><strong data-stay-wins>0</strong></div><div><span>Switch wins</span><strong data-switch-wins>0</strong></div><div><span>Prize coins</span><strong data-monty-coins>0</strong></div>
+        </div>
+        <div class="monty-stage" data-monty-stage tabindex="0" aria-label="Three door game; move left and right, then press E">
+          <div class="host-stand"><span class="host-avatar">HOST</span><b data-host-message>The host is ready.</b></div>
+          <div class="monty-doors">
+            <button class="monty-door" type="button" data-monty-door="0" style="--door-x:17%"><span>DOOR 1</span><i>?</i><small></small></button>
+            <button class="monty-door" type="button" data-monty-door="1" style="--door-x:50%"><span>DOOR 2</span><i>?</i><small></small></button>
+            <button class="monty-door" type="button" data-monty-door="2" style="--door-x:83%"><span>DOOR 3</span><i>?</i><small></small></button>
+          </div>
+          <div class="thinking-player" data-player aria-hidden="true"></div>
+          <div class="monty-floor"></div>
+        </div>
+        <div class="game-controls">
+          <p><b>Move:</b> ← → or A / D &nbsp; <b>Choose a nearby door:</b> E / ↑</p>
+          <div class="touch-controls" aria-label="Monty Hall controls"><button type="button" data-move="-1" aria-label="Move left">←</button><button type="button" data-interact aria-label="Choose door">E</button><button type="button" data-move="1" aria-label="Move right">→</button></div>
+        </div>
+        <p class="scene-message" data-monty-message role="status">Walk to a door and press E to make your first choice.</p>
+        <div class="monty-actions"><button class="button button--ghost" type="button" data-next-round hidden>Start next round</button><button class="button" type="button" data-final-challenge hidden>Try a five-round switching set</button><button class="button button--ghost" type="button" data-replay-room="monty">Reset this chamber</button></div>
+        <div class="strategy-explanation" data-strategy-explanation hidden><h3>Conclusion: Switching gives you 2/3 odds</h3><p>Under the standard rules, the host knows where the prize is, always opens an empty door you did not choose, and offers you a switch. Your first door keeps its 1/3 chance; the other unopened door carries the remaining 2/3 chance. Switching wins whenever your first choice was wrong. A five-round run is only a small sample, so its results can vary.</p><button class="button" type="button" data-continue-hall>Continue to Hall of Discovery</button></div>
+      </section>
+
+      <section class="thinking-scene final-scene" data-scene="hall" aria-labelledby="hall-title" hidden>
+        <p class="eyebrow">All three chambers solved</p><h2 id="hall-title">The Hall of Discovery</h2><p class="hall-lead">You reached each answer by climbing, measuring, and making decisions.</p>
+        <div class="hall-rewards"><article><span>01</span><h3>Sum Key</h3><p>The staircase converges on π²/6.</p></article><article><span>02</span><h3>Probability Key</h3><p>Random crossings reveal π.</p></article><article><span>03</span><h3>Decision Key</h3><p>Your first door has a 1/3 chance; switching wins with the remaining 2/3 when the host reveals an empty door.</p></article></div>
+        <p class="hall-stats">Thinking Room XP: <strong data-total-xp>0</strong> · Needle trials: <strong data-total-trials>0</strong> · Door rounds: <strong data-total-rounds>0</strong></p>
+        <div class="hall-actions"><button class="button" type="button" data-reset-all>Replay Thinking Room</button><button class="button button--ghost" type="button" data-replay-room="basel">Replay Basel staircase</button><button class="button button--ghost" type="button" data-replay-room="buffon">Replay needle experiment</button><button class="button button--ghost" type="button" data-replay-room="monty">Replay three-door game</button></div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer__grid"><div><p class="footer__name">Zahra Baghirzade</p><p>The Curiosity Project</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="thinking-room.html">Thinking Room</a></nav><div class="footer__meta"><a href="https://github.com/zarah-9/SITE-1101">GitHub ↗</a><p>© <span data-year></span></p></div></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="262" viewBox="0 0 1040 262" role="img" aria-labelledby="title description">
+  <title id="title">Advanced Research Programme course topics</title>
+  <desc id="description">Six deep learning course topics taught by Professor Pietro Liò.</desc>
+  <rect width="1040" height="262" fill="#fff"/>
+  <g fill="none" stroke="#111" stroke-width="1">
+    <path d="M3 0v262M790 0v262M1037 0v262"/>
+    <path d="M0 0h1040M0 43.5h1040M0 87h1040M0 130.5h1040M0 174h1040M0 217.5h1040M0 261h1040"/>
+  </g>
+  <g fill="#111" font-family="Georgia, 'Times New Roman', serif" font-size="23" text-anchor="middle" dominant-baseline="middle">
+    <text x="396" y="22">The Rise of Deep Learning: Past, Present, and Future</text>
+    <text x="913" y="22">Prof. Pietro Liò</text>
+    <text x="396" y="65">Core Architectures: From Convolutional to Recurrent Networks</text>
+    <text x="913" y="65">Prof. Pietro Liò</text>
+    <text x="396" y="109">Advanced Building Blocks: Residuals, Attention, and Beyond</text>
+    <text x="913" y="109">Prof. Pietro Liò</text>
+    <text x="396" y="152">Training Deep Models: A Step-by-Step Guide</text>
+    <text x="913" y="152">Prof. Pietro Liò</text>
+    <text x="396" y="196">Managing Computational Resources for Deep Learning</text>
+    <text x="913" y="196">Prof. Pietro Liò</text>
+    <text x="396" y="239">Analyzing the Cutting Edge: Key Papers in Deep Learning</text>
+    <text x="913" y="239">Prof. Pietro Liò</text>
+  </g>
+</svg>

@@ -164,6 +164,37 @@ a {
   list-style: none;
 }
 
+.site-nav .adventure-menu {
+  position: relative;
+}
+
+.site-nav .adventure-menu summary {
+  cursor: pointer;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+
+.site-nav .adventure-menu__list {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  z-index: 1;
+  display: grid;
+  gap: 0;
+  min-width: 17rem;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 0.8rem 1.8rem rgb(17 28 44 / 12%);
+}
+
+.site-nav .adventure-menu__list a {
+  display: block;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+
 .site-nav a {
   text-decoration: none;
   font-size: 0.98rem;
@@ -359,6 +390,13 @@ main {
   opacity: 0.55;
 }
 
+.adventure-return-banner {
+  display: flex;
+  justify-content: flex-end;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 1rem auto;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -409,6 +447,27 @@ main {
     display: block;
     padding: 0.85rem 0;
     border-top: 1px solid var(--line);
+  }
+
+  .site-nav .adventure-menu summary {
+    display: block;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-nav .adventure-menu__list {
+    position: static;
+    min-width: 0;
+    margin: 0 0 0 0.75rem;
+    padding: 0 0.75rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .site-nav .adventure-menu__list a {
+    padding: 0.7rem 0;
+    font-size: 0.92rem;
   }
 
   .site-footer .footer__grid {

@@ -1,0 +1,757 @@
+.missing-landing {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 7vw, 6rem) 1rem;
+  color: #f7f4ee;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(116, 145, 171, .26), transparent 34rem),
+    linear-gradient(135deg, #111c2c, #263b53 62%, #162536);
+}
+
+.missing-landing__card {
+  width: min(100%, 760px);
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border: 1px solid rgba(234, 221, 193, .38);
+  background: rgba(15, 25, 39, .75);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, .2);
+}
+
+.missing-landing__card .eyebrow,
+.quest-toolbar .eyebrow {
+  color: #c9b991;
+}
+
+.missing-landing h1,
+.quest-toolbar h1,
+.quest-dialog h2 {
+  font-family: var(--serif);
+}
+
+.missing-landing h1 {
+  margin: .5rem 0 1.2rem;
+  font-size: clamp(2.8rem, 7vw, 5.3rem);
+  line-height: .98;
+}
+
+.missing-landing__card > p:not(.eyebrow):not(.missing-landing__mission) {
+  max-width: 40rem;
+  color: #dce2e9;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.missing-landing__mission {
+  margin: 2rem 0;
+  color: #e4d7b8;
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 2;
+  letter-spacing: .08em;
+}
+
+.missing-landing__card .button {
+  margin-right: 1rem;
+  border-color: #e1d2ad;
+  background: #e1d2ad;
+  color: #172437;
+}
+
+.missing-landing__portfolio {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #e9edf1;
+}
+
+.missing-game {
+  min-height: calc(100vh - 5rem);
+  padding: clamp(1.25rem, 4vw, 3rem) max(1rem, calc((100% - 1320px) / 2));
+  background: #f2f0e9;
+  scroll-margin-top: 6rem;
+}
+
+.quest-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #d5d2c9;
+}
+
+.quest-toolbar h1 {
+  margin: .2rem 0;
+  color: #172437;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.quest-toolbar p:last-child {
+  margin: .35rem 0 0;
+  color: #596a7d;
+  font-size: .9rem;
+}
+
+.quest-objective {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: .9rem 1rem;
+  border-left: 3px solid #bba77d;
+  background: #fffefa;
+  box-shadow: 0 5px 18px rgba(20, 35, 54, .06);
+}
+
+.quest-objective div {
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+}
+
+.quest-objective span,
+.quest-keycards > span {
+  color: #64758a;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .12em;
+}
+
+.quest-objective strong {
+  color: #172437;
+  font-size: .9rem;
+}
+
+.quest-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 290px);
+  align-items: start;
+  gap: 1rem;
+}
+
+.quest-map-shell {
+  min-width: 0;
+  padding: clamp(.6rem, 2vw, 1.25rem);
+  border: 1px solid #d2d7da;
+  background:
+    linear-gradient(135deg, rgba(53, 78, 102, .04), transparent 40%),
+    #e8ebea;
+}
+
+.quest-map {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  overflow: auto;
+  padding: .2rem;
+}
+
+.quest-room {
+  position: relative;
+  padding: .4rem;
+  border: 1px solid #8392a0;
+  background: #d6dcdd;
+  transition: opacity .2s, border-color .2s, box-shadow .2s;
+}
+
+.quest-room.is-current {
+  border-color: #b89a5c;
+  box-shadow: 0 0 0 2px rgba(184, 154, 92, .3), 0 8px 18px rgba(21, 37, 56, .12);
+}
+
+.quest-room.is-locked {
+  opacity: .58;
+}
+
+.quest-room__title {
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  min-height: 1.65rem;
+  color: #24374c;
+  font-family: var(--mono);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.quest-room__title span:last-child {
+  color: #657587;
+  font-size: .54rem;
+}
+
+.quest-room__description {
+  margin: 0 0 .4rem;
+  color: #5a6a7b;
+  font-size: .58rem;
+  line-height: 1.4;
+}
+
+.quest-room__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, clamp(17px, 2.5vw, 32px));
+  grid-template-rows: repeat(7, clamp(17px, 2.5vw, 32px));
+  border: 2px solid #30445a;
+  background: #30445a;
+}
+
+.quest-tile {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(61, 79, 94, .18);
+  border-radius: 0;
+  background: #d6d4ca;
+  cursor: pointer;
+}
+
+.quest-tile:hover,
+.quest-tile:focus-visible {
+  background: #e8dfc7;
+  outline: 2px solid #c1a56d;
+  outline-offset: -2px;
+}
+
+.quest-wall {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.13) 25%, transparent 25%) 0 0 / 8px 8px,
+    #32475d;
+}
+
+.quest-door {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #8e7649;
+  border-radius: 0;
+  background: #8d744b;
+  color: #fff8e9;
+  font-size: .55rem;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+
+.quest-door.is-open {
+  border-color: #b9aa81;
+  background: #b7a982;
+  color: #1d3148;
+  box-shadow: inset 0 0 10px rgba(255, 246, 208, .6);
+}
+
+.quest-object {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 2px;
+  padding: 0;
+  border: 1px solid #a68b4f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4cb, #c6a24f 62%, #8c6b31);
+  color: #26374b;
+  box-shadow: 0 0 12px rgba(211, 176, 92, .45);
+  font-size: clamp(.55rem, 1.3vw, .9rem);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quest-object:hover,
+.quest-object:focus-visible {
+  transform: scale(1.12);
+  outline: 2px solid #fff4cb;
+  outline-offset: 1px;
+}
+
+.quest-object.is-collected,
+.quest-object.is-discovered {
+  display: none;
+}
+
+.quest-object.is-collecting {
+  animation: quest-key-collect .26s ease forwards;
+}
+
+.quest-object--station,
+.quest-object--vault {
+  border-radius: 4px;
+  background: #47627b;
+  color: #fff8e9;
+  box-shadow: 0 0 12px rgba(74, 105, 132, .42);
+  font-size: .53rem;
+}
+
+.quest-object--research,
+.quest-object--collection {
+  border-radius: 4px;
+  background: linear-gradient(145deg, #58728a, #344b63);
+  color: #fff8e9;
+  font-size: clamp(.52rem, 1.2vw, .72rem);
+}
+
+.quest-object--collection {
+  background: linear-gradient(145deg, #9b835a, #68583f);
+}
+
+.quest-object--research.is-explored,
+.quest-object--collection.is-explored {
+  border-color: #7d9a89;
+  background: #d9e7dc;
+  color: #234a3b;
+}
+
+.quest-player {
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 82%;
+  height: 82%;
+  align-self: center;
+  justify-self: center;
+  border: 2px solid #f6f1e4;
+  border-radius: 50%;
+  background: #263b53;
+  color: #f4e3ba;
+  box-shadow: 0 3px 7px rgba(10, 23, 38, .35);
+  font-size: clamp(.48rem, 1.1vw, .72rem);
+  font-weight: 700;
+  transition: grid-column .12s ease, grid-row .12s ease;
+  pointer-events: none;
+}
+
+.quest-room.is-inactive .quest-tile,
+.quest-room.is-inactive .quest-object,
+.quest-room.is-inactive .quest-door {
+  cursor: default;
+}
+
+.quest-movement {
+  display: flex;
+  justify-content: center;
+  margin-top: .75rem;
+}
+
+.quest-movement button {
+  min-width: 2.4rem;
+  min-height: 2.35rem;
+  margin: .1rem;
+  border: 1px solid #75869a;
+  background: #fffefa;
+  color: #1b2c41;
+  cursor: pointer;
+}
+
+.quest-movement button:hover {
+  background: #e8dfc7;
+}
+
+.quest-status {
+  min-height: 2.8rem;
+  margin: .5rem 0 0;
+  padding: .6rem .75rem;
+  border-left: 2px solid #b89a5c;
+  background: #fffefa;
+  color: #384b61;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.quest-sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.quest-panel {
+  padding: 1rem;
+  border: 1px solid #d6d3cb;
+  background: #fffefa;
+}
+
+.quest-panel .eyebrow {
+  margin: 0;
+  color: #748398;
+  font-size: .64rem;
+}
+
+.quest-panel h2 {
+  margin: .25rem 0 .75rem;
+  color: #1c2d42;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.quest-inventory,
+.quest-keycards ul,
+.quest-journal {
+  display: grid;
+  gap: .5rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #35485e;
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.quest-inventory li.is-found {
+  color: #1d6657;
+}
+
+.quest-inventory-empty {
+  margin: .45rem 0 0;
+  color: #68798b;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.quest-checklist {
+  display: grid;
+  gap: .45rem;
+  margin: .45rem 0 0;
+  padding-left: 1.15rem;
+  color: #35485e;
+  font-size: .76rem;
+  line-height: 1.4;
+}
+
+.quest-checklist a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration-color: #b6a47b;
+  text-underline-offset: .15em;
+}
+
+.quest-checklist li.is-found,
+.quest-checklist li.is-found a {
+  color: #1d6657;
+}
+
+.quest-checklist-count {
+  margin: -.25rem 0 .4rem;
+  color: #68798b;
+  font-size: .74rem;
+}
+
+.quest-keycards {
+  margin-top: .9rem;
+  padding-top: .75rem;
+  border-top: 1px solid #e1ded6;
+}
+
+.quest-keycards ul {
+  margin-top: .45rem;
+}
+
+.quest-keycards li.is-found {
+  color: #80642d;
+  font-weight: 700;
+}
+
+.quest-journal-empty {
+  margin: .4rem 0;
+  color: #738092;
+  font-size: .78rem;
+}
+
+.quest-journal:empty {
+  display: none;
+}
+
+.quest-journal li {
+  padding-left: .1rem;
+}
+
+.quest-dialog {
+  width: min(92vw, 640px);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #c7b78f;
+  background: #fffefa;
+  color: #1b2d42;
+  box-shadow: 0 1.5rem 5rem rgba(10, 22, 38, .25);
+}
+
+.quest-dialog::backdrop {
+  background: rgba(13, 24, 38, .68);
+  backdrop-filter: blur(3px);
+}
+
+.quest-dialog__close {
+  float: right;
+  padding: .4rem .65rem;
+  border: 1px solid #aeb8bf;
+  background: transparent;
+  color: #31465c;
+  cursor: pointer;
+}
+
+.quest-dialog h2 {
+  clear: both;
+  margin: .65rem 0;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.quest-sequence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1.2rem 0;
+}
+
+.quest-sequence button,
+.quest-vault-slots button {
+  min-height: 3rem;
+  padding: .7rem;
+  border: 1px solid #9faab3;
+  background: #f3f2ed;
+  color: #23384e;
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+
+.quest-sequence button.is-active,
+.quest-vault-slots button.is-inserted {
+  border-color: #7d9a89;
+  background: #d9e7dc;
+  color: #234a3b;
+}
+
+.quest-sequence button:disabled,
+.quest-vault-slots button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.quest-feedback {
+  min-height: 2.8rem;
+  padding: .7rem;
+  background: #f1efe8;
+  color: #384b61;
+  line-height: 1.5;
+}
+
+.quest-vault-slots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .6rem;
+  margin: 1.2rem 0;
+}
+
+.quest-dialog__link {
+  display: inline-block;
+  margin-top: .2rem;
+  text-decoration: none;
+}
+
+.quest-collection-topics {
+  display: grid;
+  gap: .45rem;
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+  color: #40546a;
+  line-height: 1.45;
+}
+
+.quest-completion {
+  text-align: center;
+  animation: quest-vault-open .65s ease both;
+}
+
+.quest-completion h3 {
+  margin: 1.4rem 0 .75rem;
+  color: #1c2d42;
+  font-family: var(--serif);
+}
+
+.quest-archive {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #d6d3cb;
+  background: #fffefa;
+  text-align: left;
+}
+
+.quest-archive__grid {
+  display: grid;
+  gap: .65rem;
+}
+
+.quest-archive__grid article {
+  padding: .8rem;
+  border-left: 2px solid #b89a5c;
+  background: #f6f4ee;
+}
+
+.quest-archive__grid article > span {
+  color: #8a713d;
+  font-family: var(--mono);
+  font-size: .68rem;
+}
+
+.quest-archive__grid h4 {
+  margin: .2rem 0 .4rem;
+  color: #1c2d42;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.quest-archive__grid p {
+  margin: .3rem 0;
+  color: #596a7d;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.quest-archive__grid a {
+  font-size: .8rem;
+}
+
+.quest-archive__note {
+  font-style: italic;
+}
+
+.quest-completion .eyebrow {
+  color: #8a713d;
+}
+
+.quest-completion__quote {
+  color: #596a7d;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.quest-profile {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid #ddd7c9;
+  background: #f6f4ee;
+}
+
+.quest-profile strong {
+  color: #1c2d42;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.quest-profile p {
+  margin-bottom: 0;
+  color: #596a7d;
+}
+
+.quest-completion__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+}
+
+.quest-completion__links .button {
+  min-height: 2.6rem;
+  padding: .5rem .75rem;
+  font-size: .82rem;
+}
+
+.quest-replay {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: #304a63;
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .quest-map {
+    justify-content: start;
+    gap: .4rem;
+  }
+  .quest-room__grid {
+    grid-template-columns: repeat(9, clamp(14px, 1.9vw, 19px));
+    grid-template-rows: repeat(7, clamp(14px, 1.9vw, 19px));
+  }
+}
+
+@keyframes quest-vault-open {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes quest-key-collect {
+  to { opacity: 0; transform: translateY(-10px) scale(1.35); }
+}
+
+@media (max-width: 760px) {
+  .quest-layout {
+    grid-template-columns: 1fr;
+  }
+  .quest-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quest-archive__grid {
+    grid-template-columns: 1fr;
+  }
+  .quest-map {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+@media (max-width: 520px) {
+  .missing-game {
+    padding-inline: .5rem;
+  }
+  .quest-toolbar {
+    align-items: flex-start;
+  }
+  .quest-toolbar .button {
+    min-height: 2.4rem;
+    padding: .4rem .55rem;
+    font-size: .75rem;
+  }
+  .quest-objective {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quest-objective div:first-child {
+    grid-column: 1 / -1;
+  }
+  .quest-map {
+    gap: .35rem;
+    padding: 0;
+  }
+  .quest-room {
+    padding: .25rem;
+  }
+  .quest-room__grid {
+    grid-template-columns: repeat(9, clamp(15px, 4.5vw, 23px));
+    grid-template-rows: repeat(7, clamp(15px, 4.5vw, 23px));
+  }
+  .quest-room__title {
+    min-height: 1.45rem;
+    font-size: .51rem;
+  }
+  .quest-room__title span:last-child {
+    font-size: .45rem;
+  }
+  .quest-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .quest-sequence {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-room,
+  .quest-player,
+  .quest-object {
+    transition: none;
+  }
+  .quest-completion {
+    animation: none;
+  }
+}

@@ -6,10 +6,10 @@
   <title>Projects — Zahra Baghirzade</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/projects.css">
-  <link rel="stylesheet" href="game/css/workshop.css">
+  <link rel="stylesheet" href="game/css/workshop.css?v=switch-circuit-20261205">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
-  <script type="module" src="game/adventure-02.js"></script>
+  <script type="module" src="game/adventure-02.js?v=switch-circuit-20261205"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -19,7 +19,14 @@
       <div class="explorer-chip"><span>LV <b data-explorer-level>01</b></span><span class="explorer-chip__xp"><i data-xp-bar></i></span><b data-xp>0 XP</b></div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li><li><a href="thinking-room.html">Thinking Room</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li><li><a href="thinking-room.html">Thinking Room</a></li>
+          <li class="adventure-menu"><details><summary>Adventures</summary><ul class="adventure-menu__list">
+            <li><a href="index.html?adventure=01#launch-meadow">Adventure 01 · Launch Meadow</a></li>
+            <li><a href="projects.html?adventure=02#inventors-workshop">Adventure 02 · Inventor's Workshop</a></li>
+            <li><a href="adventure-03.html?adventure=03#learning-lab">Adventure 03 · Learning Lab</a></li>
+            <li><a href="adventure-04.html?adventure=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
+          </ul></details></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -38,16 +45,43 @@
           <div class="workshop-clock" aria-hidden="true"><b></b></div>
           <div class="workshop-bench" aria-hidden="true"><span></span><i></i></div>
           <div class="workshop-shelf" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div>
-          <div class="workshop-circuit" aria-hidden="true"><span>AND</span><i></i><b></b></div>
           <div class="workshop-sign" aria-hidden="true">WORKSHOP</div>
           <button class="workshop-pickup-gear" type="button" data-workshop-gear="workshop-gear-01" data-x="610" aria-label="Collect golden gear 1"><span aria-hidden="true">⚙</span></button>
           <button class="workshop-pickup-gear" type="button" data-workshop-gear="workshop-gear-02" data-x="1310" aria-label="Collect golden gear 2"><span aria-hidden="true">⚙</span></button>
           <button class="workshop-pickup-gear" type="button" data-workshop-gear="workshop-gear-03" data-x="1470" aria-label="Collect golden gear 3"><span aria-hidden="true">⚙</span></button>
           <div class="workshop-terminal" data-workshop-terminal data-x="940" role="img" aria-label="AND logic puzzle terminal"><span>AND</span><b>A · B</b><i></i></div>
-          <div class="workshop-room-door workshop-room-door--one" data-workshop-door-one data-x="1190" aria-label="Locked Door 1"><span data-workshop-door-one-label>DOOR 1 · LOCKED</span></div>
+          <div class="workshop-room-door workshop-room-door--one" data-workshop-door-one data-x="1190" role="img" aria-label="Locked Door 1 · AND gate">
+            <svg class="workshop-door-schematic" viewBox="0 0 120 76" aria-hidden="true">
+              <path d="M5 22H40M5 54H40M40 12V64H58A26 26 0 0 0 58 12H40ZM84 38H115" />
+              <circle class="workshop-door-output" cx="108" cy="38" r="4" />
+              <text x="60" y="74">AND</text>
+            </svg>
+            <span data-workshop-door-one-label>DOOR 1 · LOCKED</span>
+            <span class="workshop-door-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
           <div class="workshop-terminal workshop-terminal--xor" data-workshop-xor-terminal data-x="1530" role="img" aria-label="XOR logic puzzle terminal"><span>XOR</span><b>A ≠ B</b><i></i></div>
-          <div class="workshop-room-door workshop-room-door--two" data-workshop-door-two data-x="1635" aria-label="Locked Door 2"><span data-workshop-door-two-label>DOOR 2 · LOCKED</span></div>
-          <div class="workshop-switch" data-workshop-switch data-x="1740" role="img" aria-label="Mechanical exit switch"><span>A</span><b></b></div>
+          <div class="workshop-room-door workshop-room-door--two" data-workshop-door-two data-x="1635" role="img" aria-label="Locked Door 2 · XOR gate">
+            <svg class="workshop-door-schematic" viewBox="0 0 120 76" aria-hidden="true">
+              <path d="M5 22H43M5 54H43M34 12Q57 38 34 64M43 12Q64 38 43 64Q72 64 87 38Q72 12 43 12ZM87 38H115" />
+              <circle class="workshop-door-output" cx="108" cy="38" r="4" />
+              <text x="60" y="74">XOR</text>
+            </svg>
+            <span data-workshop-door-two-label>DOOR 2 · LOCKED</span>
+            <span class="workshop-door-sparks" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="workshop-final-circuit" data-workshop-final-circuit role="img" aria-label="Switch A circuit: AND output 0 and XOR output 0 feed an AND gate. Output 0.">
+            <span class="workshop-final-input workshop-final-input--and">AND <b data-final-and-output>0</b></span>
+            <span class="workshop-final-input workshop-final-input--xor">XOR <b data-final-xor-output>0</b></span>
+            <svg viewBox="0 0 175 105" aria-hidden="true">
+              <path class="workshop-final-wires" d="M48 30H70Q78 30 82 40M48 74H70Q78 74 82 64M82 40H93M82 64H93M125 52H164" />
+              <path class="workshop-final-and-gate" d="M93 34V70H101A18 18 0 0 0 101 34H93Z" />
+              <circle class="workshop-final-output-light" cx="162" cy="52" r="4" />
+              <text x="108" y="91">AND</text>
+            </svg>
+            <span class="workshop-final-result">OUTPUT <b data-final-output>0</b></span>
+            <small>SWITCH A · ADVENTURE 02 GATE</small>
+          </div>
+          <div class="workshop-switch" data-workshop-switch data-x="1740" role="img" aria-label="Switch A. Complete the AND and XOR circuits to power the Adventure 02 gate."><span>A</span><b></b></div>
           <div class="workshop-lift" aria-hidden="true" data-workshop-lift><i></i></div>
           <div class="workshop-bridge" aria-hidden="true" data-workshop-bridge></div>
           <div class="workshop-conveyor" aria-hidden="true"><i></i></div>
@@ -100,7 +134,7 @@
       </dialog>
       <dialog class="workshop-pause" aria-label="Pause menu"><form method="dialog"><p class="eyebrow">Adventure 02</p><h2>The Inventor's Workshop</h2><button value="resume">Resume</button><button type="button" data-workshop-classic>Return to normal portfolio</button></form></dialog>
     </section>
-    <header class="projects-head"><div class="wrap"><p class="eyebrow">Project archive · 01—03</p><h1>Projects</h1><p>Digital electronics, coding outreach and robotics.</p></div></header>
+    <header class="projects-head"><div class="wrap"><p class="eyebrow">Project archive · 01—03</p><h1>Projects</h1><p>Digital electronics, coding outreach and robotics.</p><a class="button" href="projects.html?adventure=02#inventors-workshop">Play Adventure 02 — The Inventor's Workshop</a></div></header>
     <section class="project-entry" id="logic-gates">
       <div class="wrap project-grid">
         <header><p class="eyebrow">01 · Digital electronics</p><h2>Building the Logic Gates</h2></header>
@@ -123,7 +157,7 @@
           <button class="photo-button" type="button" data-lightbox data-src="assets/images/hour%20of%20ai/pic%20hour%20of%20ai.jpeg"><img src="assets/images/hour%20of%20ai/pic%20hour%20of%20ai.jpeg" alt="Young learner holding an Hour of AI activity completion certificate" loading="lazy"></button>
           <figcaption>Hour of AI · educational activity</figcaption>
         </figure>
-        <div class="project-video-slot"><p class="eyebrow">Video link</p><p>Hour of AI video link to be added</p></div>
+        <div class="project-video-slot"><p class="eyebrow">Video link</p><p><a href="https://youtu.be/Y5NKgzTMpY4?si=inQ-VYZH3X2b6t63" target="_blank" rel="noopener">Watch the Hour of AI video ↗</a></p></div>
       </div>
     </section>
     <section class="project-entry" id="robotics">

@@ -3,159 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adventure 04 — The Curiosity Citadel</title>
+  <title>Adventure 04 — The Missing Researcher</title>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="game/css/summit.css">
+  <link rel="stylesheet" href="game/css/missing-researcher.css">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
   <script type="module" src="game/adventure-04.js"></script>
 </head>
 <body>
-  <a class="skip" href="#summit-of-curiosity">Skip to The Curiosity Citadel</a>
+  <a class="skip" href="#missing-researcher">Skip to Adventure 04</a>
   <header class="site-header">
     <div class="wrap header-bar">
       <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
-      <nav class="site-nav" aria-label="Primary">
-        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html">Resume</a></li></ul>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html?return=04&amp;resume=04">Resume</a></li>
+          <li class="adventure-menu"><details><summary>Adventures</summary><ul class="adventure-menu__list">
+            <li><a href="index.html?adventure=01#launch-meadow">Adventure 01 · Launch Meadow</a></li>
+            <li><a href="projects.html?adventure=02#inventors-workshop">Adventure 02 · Inventor's Workshop</a></li>
+            <li><a href="adventure-03.html?adventure=03#learning-lab">Adventure 03 · Learning Lab</a></li>
+            <li><a href="adventure-04.html?adventure=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
+          </ul></details></li>
+        </ul>
       </nav>
     </div>
   </header>
   <main id="content">
-    <section class="citadel-landing" data-citadel-landing>
-      <div class="citadel-landing__card">
-        <p class="eyebrow">ADVENTURE 04 · THE FINAL ADVENTURE</p>
-        <h1>The Curiosity Citadel</h1>
-        <p>Eight regions. Eight Knowledge Seals. One locked Grand Observatory. Explore the portfolio, solve each region's challenge and restore the Citadel.</p>
-        <button class="citadel-primary" type="button" data-citadel-launch>ENTER THE CITADEL</button>
-        <p class="citadel-landing__lock" data-citadel-lock hidden>Complete The Learning Lab to unlock the final adventure.</p>
+    <section class="missing-landing" data-quest-landing>
+      <div class="missing-landing__card">
+        <p class="eyebrow">ADVENTURE 04 · THE CURIOSITY QUEST</p>
+        <h1>The Missing Researcher</h1>
+        <p>The Curiosity Archive has lost its researcher profile. Recover six academic keys, explore four formal research projects and five knowledge collections, then unlock the final archive.</p>
+        <p class="missing-landing__mission">RECOVER THE ACADEMIC KEYS.<br>EXPLORE FOUR RESEARCH PROJECTS.<br>DISCOVER FIVE KNOWLEDGE COLLECTIONS.<br>UNLOCK THE FINAL ARCHIVE.</p>
+        <button class="button" type="button" data-quest-start>Start the investigation</button>
+        <a class="missing-landing__portfolio" href="index.html">Return to the portfolio</a>
       </div>
     </section>
-    <section class="citadel-stage" id="summit-of-curiosity" data-citadel-stage aria-label="Adventure 04 The Curiosity Citadel" hidden>
-      <div class="citadel-toolbar">
-        <div><p class="eyebrow">ADVENTURE 04</p><strong>The Curiosity Citadel</strong><small>Walk: A / D or arrows · Jump: Space · Interact: E · Pause: Esc</small></div>
-        <button type="button" data-citadel-close>Classic view</button>
+
+    <section class="missing-game" id="missing-researcher" data-quest-stage aria-label="Adventure 04: The Missing Researcher" hidden>
+      <div class="quest-toolbar">
+        <div><p class="eyebrow">ADVENTURE 04</p><h1>The Missing Researcher</h1><p>Click a floor tile to move · E to interact · Explore every unlocked room</p></div>
+        <button class="button button--ghost" type="button" data-quest-close>Portfolio view</button>
       </div>
-      <div class="citadel-intro" role="status"><p>THE GRAND OBSERVATORY IS SEALED.</p><strong>Restore the eight regions. Recover the knowledge.</strong></div>
-      <div class="citadel-hud" aria-label="Citadel progress">
-        <strong>THE CURIOSITY CITADEL</strong>
-        <span data-citadel-coins>Curiosity Coins 0/24</span>
-        <span data-citadel-seals>Knowledge Seals 0/8</span>
-        <span data-citadel-scrolls>Secret Scrolls 0/16</span>
-        <span data-citadel-achievements>Achievements 0/8</span>
-        <small data-citadel-region>Current Region: The Memory Archives</small>
-        <small data-citadel-quest>Quest: Speak with the Archivist.</small>
-        <div class="citadel-hud__actions">
-          <button type="button" data-citadel-map-open>EXHIBITION MAP</button>
-          <button type="button" data-citadel-journal-open>QUEST JOURNAL</button>
-        </div>
+      <div class="quest-objective">
+        <div><span>MISSION OBJECTIVE</span><strong data-quest-objective>Collect all six academic keys in the Exam Hall.</strong></div>
+        <div><span>CURRENT ROOM</span><strong data-quest-room-label>Exam Hall</strong></div>
+        <div><span>INVENTORY</span><strong data-quest-inventory-count>0 / 6 academic keys</strong></div>
       </div>
-      <p class="citadel-status" data-citadel-status role="status" aria-live="polite">Find the region's guide, solve its challenge and recover its Knowledge Seal.</p>
-      <div class="citadel-lock" data-citadel-lock-panel hidden>
-        <strong>The Citadel remains beyond reach.</strong>
-        <span>Complete Adventure 03 — The Learning Lab to unlock this adventure.</span>
-      </div>
-      <div class="citadel-viewport" data-citadel-viewport tabindex="0" aria-label="Playable Curiosity Citadel world">
-        <div class="citadel-world" data-citadel-world>
-          <div class="citadel-sky" aria-hidden="true"><i></i><b></b><span></span></div>
-          <div class="citadel-distant-observatory" aria-hidden="true"><span>THE GRAND OBSERVATORY</span></div>
-          <div class="citadel-zones" data-citadel-zones></div>
-          <div class="citadel-boss-arena" aria-hidden="true">
-            <span class="citadel-boss-arena__eyebrow">THE FINAL CHAMBER</span>
-            <strong>THE GRAND OBSERVATORY</strong>
-            <i></i><b></b>
+      <div class="quest-layout">
+        <div class="quest-map-shell">
+          <div class="quest-map" data-campus-map aria-label="Four-room campus map"></div>
+          <div class="quest-movement" aria-label="Move the investigator">
+            <button type="button" data-step="up" aria-label="Move up">↑</button>
+            <div><button type="button" data-step="left" aria-label="Move left">←</button><button type="button" data-step="down" aria-label="Move down">↓</button><button type="button" data-step="right" aria-label="Move right">→</button></div>
           </div>
-          <div class="citadel-boss-station" data-citadel-boss-station data-x="10520" role="img" aria-label="Final Observatory challenge station"><span>FINAL<br>TRIAL</span><b>Four Stages</b><i></i></div>
-          <div class="citadel-observatory-door" data-citadel-observatory-door data-x="10900" aria-label="Locked Grand Observatory"><span data-citadel-observatory-label>SEALED</span></div>
-          <div class="citadel-player" data-citadel-player aria-label="Student explorer" role="img">
-            <svg viewBox="0 0 100 140" aria-hidden="true">
-              <ellipse cx="50" cy="132" rx="30" ry="6" fill="#111c2c" opacity=".2"/>
-              <path d="M28 52h44l10 53H18z" fill="#f6f3eb" stroke="#26385a" stroke-width="4"/>
-              <path d="M23 104h54l-3 15H27z" fill="#718ba5"/>
-              <path d="M30 116v12M68 116v12" stroke="#26385a" stroke-width="9" stroke-linecap="round"/>
-              <path d="M25 67 11 97M75 67l14 30" stroke="#e6be9a" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="50" cy="31" r="23" fill="#e6be9a"/>
-              <path d="M27 33c-2-29 44-39 49-4-17-4-30-13-37-23-1 13-5 21-12 27z" fill="#26385a"/>
-              <circle cx="42" cy="35" r="2" fill="#111c2c"/><circle cx="59" cy="35" r="2" fill="#111c2c"/>
-              <path d="M45 45q5 4 10 0" fill="none" stroke="#9b5f57" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="citadel-ground" aria-hidden="true"></div>
+          <p class="quest-status" data-quest-status role="status" aria-live="polite">Move around the Exam Hall. Approach a key and press E to collect it.</p>
         </div>
+        <aside class="quest-sidebar">
+          <section class="quest-panel" aria-labelledby="inventory-title">
+            <p class="eyebrow">CARRYING</p>
+            <h2 id="inventory-title">Inventory</h2>
+            <p class="quest-inventory-empty" data-inventory-empty>No academic keys collected yet. Explore the Exam Hall to add them to your checklist.</p>
+            <ul class="quest-inventory" data-quest-inventory></ul>
+            <div class="quest-keycards"><span>KEYCARDS</span><ul data-quest-keycards></ul></div>
+          </section>
+          <section class="quest-panel" aria-labelledby="journal-title">
+            <p class="eyebrow">EVIDENCE</p>
+            <h2 id="journal-title">Research Journal</h2>
+            <p class="quest-journal-empty" data-journal-empty>No research notes discovered yet.</p>
+            <ol class="quest-journal" data-quest-journal></ol>
+          </section>
+          <section class="quest-panel" data-research-checklist-panel aria-labelledby="research-checklist-title" hidden>
+            <p class="eyebrow">RESEARCH LABORATORY</p>
+            <h2 id="research-checklist-title">Research Experience Checklist</h2>
+            <p class="quest-checklist-count" data-research-checklist-count>0 / 4 sections explored</p>
+            <ol class="quest-checklist" data-research-checklist></ol>
+          </section>
+          <section class="quest-panel" data-collection-checklist-panel aria-labelledby="collection-checklist-title" hidden>
+            <p class="eyebrow">KNOWLEDGE LIBRARY</p>
+            <h2 id="collection-checklist-title">My Interests &amp; Knowledge</h2>
+            <p class="quest-checklist-count" data-collection-checklist-count>0 / 5 collections explored</p>
+            <ol class="quest-checklist" data-collection-checklist></ol>
+          </section>
+        </aside>
       </div>
-      <div class="citadel-interaction" data-citadel-interaction hidden><span>[E]</span> <b data-citadel-prompt>Interact</b></div>
-      <div class="citadel-touch" aria-label="Touch game controls">
-        <div><button type="button" data-citadel-left aria-label="Move left">←</button><button type="button" data-citadel-right aria-label="Move right">→</button></div>
-        <button type="button" data-citadel-interact aria-label="Interact">E</button>
-        <button type="button" data-citadel-jump aria-label="Jump">Jump</button>
-      </div>
-      <div class="citadel-notification" data-citadel-notification role="status" aria-live="polite" hidden></div>
-      <dialog class="citadel-dialog" data-citadel-npc-dialog aria-labelledby="citadel-npc-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close conversation">Close</button></form>
-        <p class="eyebrow" data-citadel-npc-region>REGION GUIDE</p>
-        <h2 id="citadel-npc-title" data-citadel-npc-title>Citadel Guide</h2>
-        <p data-citadel-npc-dialogue></p>
-        <p class="citadel-dialog__mission" data-citadel-npc-mission></p>
-        <a class="citadel-portfolio-link" data-citadel-npc-link href="about.html" target="_blank" rel="noopener noreferrer">VIEW FULL PORTFOLIO SECTION ↗</a>
-        <button class="citadel-primary" type="button" data-citadel-npc-challenge>BEGIN REGION CHALLENGE</button>
-      </dialog>
-      <dialog class="citadel-dialog" data-citadel-challenge-dialog aria-labelledby="citadel-challenge-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close region challenge">Close</button></form>
-        <p class="eyebrow" data-citadel-challenge-region>REGION MISSION</p>
-        <h2 id="citadel-challenge-title" data-citadel-challenge-title>Restore the Knowledge</h2>
-        <p data-citadel-challenge-question></p>
-        <div class="citadel-answers" data-citadel-answers></div>
-        <div class="citadel-minigame" data-citadel-minigame-content hidden></div>
-        <p class="citadel-dialog__result" data-citadel-challenge-result role="status" aria-live="polite"></p>
-      </dialog>
-      <dialog class="citadel-info-dialog" data-citadel-info-dialog aria-labelledby="citadel-info-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close information station">Close and return to the Citadel</button></form>
-        <p class="eyebrow" data-citadel-info-region>PORTFOLIO ARCHIVE</p>
-        <h2 id="citadel-info-title" data-citadel-info-title>Portfolio information</h2>
-        <div class="citadel-info-tools">
-          <div class="citadel-info-tabs" data-citadel-info-tabs aria-label="Information sources"></div>
-          <a data-citadel-info-link href="about.html" target="_blank" rel="noopener noreferrer">Open full page ↗</a>
-        </div>
-        <iframe class="citadel-info-frame" data-citadel-info-frame title="Complete portfolio page" loading="lazy"></iframe>
-      </dialog>
-      <dialog class="citadel-dialog citadel-boss-dialog" data-citadel-boss-dialog aria-labelledby="citadel-boss-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close final challenge">Close</button></form>
-        <p class="eyebrow">THE GRAND OBSERVATORY · FINAL CHALLENGE</p>
-        <h2 id="citadel-boss-title">The Four Trials</h2>
-        <p class="citadel-boss-progress" data-citadel-boss-progress>STAGE 1 OF 4</p>
-        <p data-citadel-boss-question></p>
-        <div class="citadel-answers" data-citadel-boss-answers></div>
-        <p class="citadel-dialog__result" data-citadel-boss-result role="status" aria-live="polite"></p>
-      </dialog>
-      <dialog class="citadel-dialog citadel-pause" data-citadel-pause aria-label="Pause menu">
-        <form method="dialog"><p class="eyebrow">ADVENTURE 04</p><h2>The Curiosity Citadel</h2><button value="resume">Resume exploring</button><button type="button" data-citadel-return>Return to the Citadel welcome page</button></form>
-      </dialog>
-      <dialog class="citadel-map-dialog" data-citadel-map-dialog aria-labelledby="citadel-map-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close exhibition map">Close map</button></form>
-        <p class="eyebrow">THE CURIOSITY CITADEL</p>
-        <h2 id="citadel-map-title">Exhibition Map</h2>
-        <p class="citadel-map-dialog__intro">Visit an unlocked region, replay a completed mission, or open any original portfolio section at any time.</p>
-        <div class="citadel-map-cards" data-citadel-map-cards></div>
-        <p class="citadel-dialog__result" data-citadel-map-result role="status" aria-live="polite"></p>
-      </dialog>
-      <dialog class="citadel-dialog citadel-journal-dialog" data-citadel-journal-dialog aria-labelledby="citadel-journal-title">
-        <form method="dialog"><button class="citadel-dialog__close" type="submit" aria-label="Close quest journal">Close journal</button></form>
-        <p class="eyebrow">ADVENTURER'S LOG</p>
-        <h2 id="citadel-journal-title">Quest Journal</h2>
-        <div class="citadel-journal-content" data-citadel-journal-content></div>
-      </dialog>
-      <dialog class="citadel-ending" data-citadel-ending aria-labelledby="citadel-ending-title">
-        <div class="citadel-ending__stars" aria-hidden="true"></div>
-        <p class="eyebrow">THE GRAND OBSERVATORY RESTORED</p>
-        <h2 id="citadel-ending-title">THE CURIOSITY CITADEL RESTORED</h2>
-        <p class="citadel-ending__line">FOUR ADVENTURES. COUNTLESS DISCOVERIES. ONE JOURNEY.</p>
-        <p class="citadel-ending__complete">YOUR JOURNEY IS COMPLETE.</p>
-        <div class="citadel-ending__actions">
-          <a class="citadel-primary" href="index.html">EXPLORE MY PORTFOLIO</a>
-          <a class="citadel-primary citadel-primary--quiet" href="index.html?adventure=01#launch-meadow">REPLAY ADVENTURES</a>
-          <a class="citadel-primary citadel-primary--quiet" href="adventure-04.html?adventure=04&amp;replay=1#summit-of-curiosity">EXPLORE THE CITADEL AGAIN</a>
-        </div>
-      </dialog>
     </section>
+
+    <dialog class="quest-dialog" data-research-dialog aria-labelledby="research-dialog-title">
+      <form method="dialog"><button class="quest-dialog__close" type="submit" aria-label="Close research section">Close</button></form>
+      <p class="eyebrow">RESEARCH LABORATORY · PROJECT CHECKLIST</p>
+      <h2 id="research-dialog-title" data-research-dialog-title>Research project</h2>
+      <p data-research-dialog-description></p>
+      <p class="quest-feedback" data-research-dialog-feedback role="status" aria-live="polite"></p>
+      <a class="button quest-dialog__link" data-research-project-link href="research.html?return=04&amp;resume=04#tomorrow">Open the matching research section ↗</a>
+    </dialog>
+
+    <dialog class="quest-dialog" data-collection-dialog aria-labelledby="collection-dialog-title">
+      <form method="dialog"><button class="quest-dialog__close" type="submit" aria-label="Close knowledge collection">Close</button></form>
+      <p class="eyebrow">KNOWLEDGE LIBRARY · NOTEBOOK COLLECTION</p>
+      <h2 id="collection-dialog-title" data-collection-dialog-title>Collection</h2>
+      <p data-collection-dialog-description></p>
+      <ul class="quest-collection-topics" data-collection-topics></ul>
+      <p class="quest-feedback" data-collection-feedback role="status" aria-live="polite"></p>
+      <button class="button quest-dialog__link" type="button" data-collection-explore>Mark collection explored</button>
+    </dialog>
+
+    <dialog class="quest-dialog quest-completion" data-quest-completion aria-labelledby="completion-title">
+      <p class="eyebrow">FINAL ARCHIVE OPEN</p>
+      <h2 id="completion-title">IDENTITY RECOVERED</h2>
+      <p class="quest-completion__quote">Curiosity opened the door. Research revealed what was inside.</p>
+      <div class="quest-profile">
+        <strong>Zahra Baghirzade</strong>
+        <p>Computer Science student interested in mathematics, artificial intelligence and machine-learning research.</p>
+      </div>
+      <section class="quest-archive" aria-labelledby="archive-records-title">
+        <p class="eyebrow">RECOVERED RECORDS</p>
+        <h3 id="archive-records-title">Final Archive</h3>
+        <div class="quest-archive__grid">
+          <article>
+            <span>01</span>
+            <h4>Music &amp; Performance Certificates</h4>
+            <p>Certificates from music concerts, performances and musical participation.</p>
+            <p><strong>Recorded achievement:</strong> Music Diploma — Distinction.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h4>Reference Letters</h4>
+            <p>Academic and professional recommendation letters from teachers, professors or supervisors.</p>
+            <a href="assets/documents/reference-letter-professor.pdf" target="_blank" rel="noopener">View professor reference letter (PDF) ↗</a>
+            <a href="research.html?return=04&amp;resume=04#cambridge">View the Cambridge research experience ↗</a>
+          </article>
+          <article>
+            <span>03</span>
+            <h4>NOCN Certificate</h4>
+            <p><strong>Qualification:</strong> Research Skills for Academic Study</p>
+            <p><strong>Awarding organisation:</strong> NOCN</p>
+            <a href="assets/certificates/nocn-research-skills-for-academic-study.pdf" target="_blank" rel="noopener">View certificate (PDF) ↗</a>
+          </article>
+        </div>
+      </section>
+      <nav class="quest-completion__links" aria-label="Explore the portfolio">
+        <a class="button" href="research.html?return=04&amp;resume=04#tomorrow">Explore Research Experience</a>
+        <a class="button button--ghost" href="about.html?return=04#academic-background">View Academic Background</a>
+        <a class="button button--ghost" href="resume.html?return=04">Open Resume</a>
+      </nav>
+      <a class="quest-replay" href="adventure-04.html?adventure=04&amp;restart=1#missing-researcher">Replay Adventure 04</a>
+    </dialog>
   </main>
 </body>
 </html>

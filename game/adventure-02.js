@@ -1,4 +1,4 @@
-import {loadState,saveState} from "./js/storage.js";
+import {loadState,loadReturnSnapshot,registerReturnSnapshot,restoreSharedState,saveState} from "./js/storage.js";
 import {Player} from "./js/player.js";
 import {Companion} from "./js/companion.js";
 import {Camera} from "./js/camera.js";
@@ -15,8 +15,10 @@ if(stage){
     if(header)header.insertBefore(toggle,header.querySelector(".nav-toggle"));
   }
 
-  const state=loadState();
-  const unlocked=state.unlocked.includes("adventure-02");
+  const returnSnapshot=loadReturnSnapshot("02");
+  const state=returnSnapshot?.shared?restoreSharedState(returnSnapshot.shared):loadState();
+  if(returnSnapshot?.shared)saveState(state);
+  const unlocked=true;
   const viewport=stage.querySelector(".workshop-viewport");
   const world=stage.querySelector(".workshop-world");
   const character=stage.querySelector(".workshop-player");
@@ -29,6 +31,10 @@ if(stage){
   const doorOneLabel=stage.querySelector("[data-workshop-door-one-label]");
   const doorTwoLabel=stage.querySelector("[data-workshop-door-two-label]");
   const switchElement=stage.querySelector("[data-workshop-switch]");
+  const finalCircuit=stage.querySelector("[data-workshop-final-circuit]");
+  const finalAndOutput=stage.querySelector("[data-final-and-output]");
+  const finalXorOutput=stage.querySelector("[data-final-xor-output]");
+  const finalOutput=stage.querySelector("[data-final-output]");
   const lift=stage.querySelector("[data-workshop-lift]");
   const bridge=stage.querySelector("[data-workshop-bridge]");
   const exitDoor=stage.querySelector("[data-workshop-exit]");
@@ -79,6 +85,18 @@ if(stage){
   const companion=new Companion(companionElement);
   const camera=new Camera(viewport,world);
   player.setKeys(keys);
+  if(returnSnapshot?.player){
+    Object.assign(player,returnSnapshot.player);
+    player.render();
+  }
+  if(returnSnapshot?.gateValues){
+    ["and","xor"].forEach(type=>{
+      ["A","B"].forEach(input=>{
+        const value=returnSnapshot.gateValues[type]?.[input];
+        if(value===0||value===1)gateValues[type][input]=value;
+      });
+    });
+  }
 
   gearElements.forEach(gear=>{
     gear.style.left=Number(gear.dataset.x)+"px";
@@ -118,8 +136,7 @@ if(stage){
   function workshopComplete(){
     return gearElements.every(gear=>state.collected[gear.dataset.workshopGear])
       &&switchActive
-      &&state.completed.includes(puzzles.and.id)
-      &&state.completed.includes(puzzles.xor.id);
+      &&finalCircuitReady();
   }
 
   function movementLimit(){
@@ -138,6 +155,13 @@ if(stage){
     return type==="and"?A===1&&B===1:A!==B;
   }
 
+  function finalCircuitReady(){
+    return state.completed.includes(puzzles.and.id)
+      &&state.completed.includes(puzzles.xor.id)
+      &&gateOutput("and")===1
+      &&gateOutput("xor")===1;
+  }
+
   function updateGatePanel(type){
     const challenge=puzzles[type];
     const solved=state.completed.includes(challenge.id);
@@ -153,27 +177,46 @@ if(stage){
     challenge.activate.disabled=solved||!gateCanActivate(type);
   }
 
+  function updateFinalCircuit(){
+    const andValue=gateOutput("and");
+    const xorValue=gateOutput("xor");
+    const finalValue=finalCircuitReady()?1:0;
+    finalAndOutput.textContent=String(andValue);
+    finalXorOutput.textContent=String(xorValue);
+    finalOutput.textContent=String(finalValue);
+    finalCircuit.classList.toggle("is-active",finalValue===1);
+    finalCircuit.setAttribute("aria-label",`Switch A circuit: AND output ${andValue} and XOR output ${xorValue} feed an AND gate. Final output ${finalValue}.`);
+  }
+
   function updateProgress(){
     const gearCount=gearElements.filter(gear=>state.collected[gear.dataset.workshopGear]).length;
     const andSolved=state.completed.includes(puzzles.and.id);
     const xorSolved=state.completed.includes(puzzles.xor.id);
     const doorTwoOpen=andSolved&&xorSolved;
     const complete=workshopComplete();
+    const gatePowered=switchActive&&finalCircuitReady();
     gearProgress.textContent="Gears "+gearCount+"/"+gearElements.length;
     taskProgress.textContent=(switchActive?"Switch Activated":"Switch: Off")+" · AND: "+(andSolved?"Solved":"Unsolved")+" · XOR: "+(xorSolved?"Solved":"Unsolved");
     doorProgress.textContent="Door 1: "+(andSolved?"Open":"Locked")+" · Door 2: "+(doorTwoOpen?"Open":"Locked");
+    updateFinalCircuit();
     switchElement.classList.toggle("is-active",switchActive);
+    switchElement.setAttribute("aria-label",switchActive
+      ?"Switch A activated; AND 1 and XOR 1 power the Adventure 02 gate."
+      :"Switch A; activate after AND and XOR each output 1.");
     lift.classList.toggle("is-active",switchActive);
     bridge.classList.toggle("is-active",switchActive);
     doorOne.classList.toggle("is-open",andSolved);
-    doorOne.setAttribute("aria-label",andSolved?"Open Door 1":"Locked Door 1");
+    doorOne.setAttribute("aria-label",andSolved?"Open Door 1 · AND gate worked":"Locked Door 1 · AND gate");
     doorOneLabel.textContent=andSolved?"DOOR 1 · OPEN":"DOOR 1 · LOCKED";
     doorTwo.classList.toggle("is-open",doorTwoOpen);
-    doorTwo.setAttribute("aria-label",doorTwoOpen?"Open Door 2":"Locked Door 2");
+    doorTwo.setAttribute("aria-label",doorTwoOpen?"Open Door 2 · XOR gate worked":"Locked Door 2 · XOR gate");
     doorTwoLabel.textContent=doorTwoOpen?"DOOR 2 · OPEN":"DOOR 2 · LOCKED";
+    exitDoor.classList.toggle("is-powered",gatePowered);
     exitDoor.classList.toggle("is-open",complete);
-    exitDoor.setAttribute("aria-label",complete?"Open exit door":"Locked exit door");
-    doorLabel.textContent=complete?"OPEN":"LOCKED";
+    exitDoor.setAttribute("aria-label",complete
+      ?"Adventure 02 gate open"
+      :gatePowered?"Adventure 02 gate powered; collect the golden gears to open it":"Adventure 02 gate locked");
+    doorLabel.textContent=complete?"OPEN":gatePowered?"POWERED":"LOCKED";
     player.maxX=movementLimit();
     updateGatePanel("and");
     updateGatePanel("xor");
@@ -210,6 +253,10 @@ if(stage){
 
   function activateSwitch(){
     if(!enabled||switchActive)return;
+    if(!finalCircuitReady()){
+      interactionPrompt.textContent="Switch A needs AND = 1 and XOR = 1.";
+      return;
+    }
     switchActive=true;
     if(!state.completed.includes("workshop-switch")){
       state.completed.push("workshop-switch");
@@ -237,6 +284,7 @@ if(stage){
     gateValues[type][input]=1-gateValues[type][input];
     challenge.result.textContent="Output updated to "+gateOutput(type)+".";
     updateGatePanel(type);
+    updateFinalCircuit();
   }
 
   function activateGate(type){
@@ -269,7 +317,7 @@ if(stage){
     let object=null;
     if(!andSolved)object={type:"and",element:terminal,prompt:"Open AND gate panel"};
     else if(!xorSolved)object={type:"xor",element:xorTerminal,prompt:"Open XOR gate panel"};
-    else if(!switchActive)object={type:"switch",element:switchElement,prompt:"Activate the exit switch"};
+    else if(!switchActive)object={type:"switch",element:switchElement,prompt:"Switch A · combine AND 1 and XOR 1 to power the gate"};
     nearbyInteraction=object&&Math.abs(player.x+55-Number(object.element.dataset.x))<90?object:null;
     interaction.hidden=!nearbyInteraction;
     if(nearbyInteraction)interactionPrompt.textContent=nearbyInteraction.prompt;
@@ -355,6 +403,12 @@ if(stage){
     requestAnimationFrame(loop);
   }
 
+  registerReturnSnapshot("02",()=>({
+    shared:state,
+    player:{x:player.x,y:player.y,vx:player.vx,vy:player.vy,facing:player.facing,grounded:player.grounded,coyote:player.coyote,jumpBuffer:player.jumpBuffer,state:player.state},
+    gateValues,
+    switchActive
+  }));
   updateProgress();
   const shouldLaunch=new URLSearchParams(window.location.search).get("adventure")==="02";
   setMode(shouldLaunch&&unlocked);

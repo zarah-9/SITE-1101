@@ -1,4 +1,4 @@
-import {loadState,saveState} from "./js/storage.js";
+import {loadState,loadReturnSnapshot,registerReturnSnapshot,restoreSharedState,saveState} from "./js/storage.js";
 import {Player} from "./js/player.js";
 import {Companion} from "./js/companion.js";
 import {Camera} from "./js/camera.js";
@@ -15,8 +15,10 @@ if(stage){
     if(header)header.insertBefore(toggle,header.querySelector(".nav-toggle"));
   }
 
-  const state=loadState();
-  const unlocked=state.unlocked.includes("adventure-03");
+  const returnSnapshot=loadReturnSnapshot("03");
+  const state=returnSnapshot?.shared?restoreSharedState(returnSnapshot.shared):loadState();
+  if(returnSnapshot?.shared)saveState(state);
+  const unlocked=true;
   const viewport=stage.querySelector(".learning-viewport");
   const world=stage.querySelector(".learning-world");
   const character=stage.querySelector(".learning-player");
@@ -67,10 +69,20 @@ if(stage){
   let nearbyInteraction=null;
   let completionDismissed=false;
   let trainingFrame=0;
+  let trainingElapsed=returnSnapshot?.trainingElapsed||0;
   const player=new Player(character,viewport,world.clientWidth-110);
   const companion=new Companion(companionElement);
   const camera=new Camera(viewport,world);
   player.setKeys(keys);
+  if(returnSnapshot?.player){
+    Object.assign(player,returnSnapshot.player);
+    player.render();
+  }
+  if(Number.isFinite(trainingElapsed)&&trainingElapsed>0){
+    trainingProgress.value=Math.min(100,trainingElapsed/1800*100);
+  }else{
+    trainingElapsed=0;
+  }
 
   tokens.forEach(token=>{
     token.style.left=Number(token.dataset.x)+"px";
@@ -213,15 +225,18 @@ if(stage){
       trainButton.disabled=true;
       trainingResult.textContent="MODEL TRAINED! "+TRAINING_EXPLANATION;
     }else{
-      trainingProgress.value=0;
+      trainingProgress.value=Math.min(100,trainingElapsed/1800*100);
       trainButton.disabled=false;
-      trainingResult.textContent="The model is ready to study the examples.";
+      trainingResult.textContent=trainingElapsed
+        ?"Training progress preserved. Continue when you are ready."
+        :"The model is ready to study the examples.";
     }
     if(!trainingPanel.open)trainingPanel.showModal();
   }
 
   function finishTraining(){
     trainingFrame=0;
+    trainingElapsed=1800;
     trainingProgress.value=100;
     trainButton.disabled=true;
     if(!state.completed.includes(trainedId)){
@@ -239,10 +254,11 @@ if(stage){
     trainButton.disabled=true;
     trainingResult.textContent="Training model…";
     trainingProgress.value=0;
-    const started=performance.now();
+    const started=performance.now()-trainingElapsed;
     const duration=1800;
     const advance=now=>{
       const progress=Math.min(100,((now-started)/duration)*100);
+      trainingElapsed=progress/100*duration;
       trainingProgress.value=progress;
       if(progress>=100)finishTraining();
       else trainingFrame=requestAnimationFrame(advance);
@@ -320,10 +336,13 @@ if(stage){
       completionResult.textContent="Progress could not be saved. Please try again.";
       return;
     }
-    window.location.href="adventure-04.html?adventure=04#summit-of-curiosity";
+    window.location.href="adventure-04.html?adventure=04#missing-researcher";
   });
 
   toggle.addEventListener("click",()=>setMode(stage.hidden));
+  document.querySelectorAll("[data-learning-launch]").forEach(button=>{
+    button.addEventListener("click",()=>setMode(true));
+  });
   closeButton.addEventListener("click",()=>setMode(false));
   if(classicButton)classicButton.addEventListener("click",()=>{
     if(pauseDialog.open)pauseDialog.close();
@@ -381,6 +400,11 @@ if(stage){
     requestAnimationFrame(loop);
   }
 
+  registerReturnSnapshot("03",()=>({
+    shared:state,
+    player:{x:player.x,y:player.y,vx:player.vx,vy:player.vy,facing:player.facing,grounded:player.grounded,coyote:player.coyote,jumpBuffer:player.jumpBuffer,state:player.state},
+    trainingElapsed
+  }));
   updateProgress();
   const shouldLaunch=new URLSearchParams(window.location.search).get("adventure")==="03";
   setMode(shouldLaunch&&unlocked);

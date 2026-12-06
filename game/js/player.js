@@ -18,8 +18,9 @@ export class Player{
   setKeys(keys){
     this.keys=keys;
   }
-  jump(){
+  jump(power=13.2){
     this.jumpBuffer=.12;
+    this.jumpPower=power;
   }
   update(dt){
     const left=this.keys.has("arrowleft")||this.keys.has("a");
@@ -34,7 +35,7 @@ export class Player{
     this.coyote=this.grounded?.12:Math.max(0,this.coyote-dt);
     this.jumpBuffer=Math.max(0,this.jumpBuffer-dt);
     if(this.jumpBuffer>0&&this.coyote>0){
-      this.vy=13.2;
+      this.vy=this.jumpPower||13.2;
       this.grounded=false;
       this.coyote=0;
       this.jumpBuffer=0;

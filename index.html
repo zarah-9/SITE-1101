@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="assets/css/adventure.css">
-  <link rel="stylesheet" href="game/css/game.css">
+  <link rel="stylesheet" href="game/css/game.css?v=20261205-3">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
-  <script type="module" src="game/js/main.js"></script>
+  <script type="module" src="game/js/main.js?v=20261205"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -33,6 +33,12 @@
           <li><a href="research.html">Research &amp; Experience</a></li>
           <li><a href="resume.html">Resume</a></li>
           <li><a href="thinking-room.html">Thinking Room</a></li>
+          <li class="adventure-menu"><details><summary>Adventures</summary><ul class="adventure-menu__list">
+            <li><a href="index.html?adventure=01#launch-meadow">Adventure 01 · Launch Meadow</a></li>
+            <li><a href="projects.html?adventure=02#inventors-workshop">Adventure 02 · Inventor's Workshop</a></li>
+            <li><a href="adventure-03.html?adventure=03#learning-lab">Adventure 03 · Learning Lab</a></li>
+            <li><a href="adventure-04.html?adventure=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
+          </ul></details></li>
         </ul>
       </nav>
     </div>
@@ -58,18 +64,26 @@
       </div>
     </section>
 
-    <section class="adventure-stage" id="launch-meadow" aria-label="Launch Meadow adventure prototype" hidden>
+    <section class="adventure-stage" id="launch-meadow" aria-label="Launch Meadow and the Curiosity Tree adventure" hidden>
       <div class="adventure-toolbar">
         <div>
           <p class="eyebrow">Launch Meadow</p>
-          <p class="adventure-toolbar__tip">Move: A / D or arrow keys · Jump: Space</p>
+          <p class="adventure-toolbar__tip">Move: A / D · Jump: Space · Interact: E</p>
         </div>
         <button class="adventure-close" type="button" aria-label="Return to Classic Mode">Classic view</button>
       </div>
-      <div class="game-intro" role="status"><p>Every great idea begins somewhere.</p><strong>Welcome to Launch Meadow.</strong></div>
+      <div class="game-intro" aria-hidden="true"><p>Welcome to Launch Meadow.</p><strong>Curiosity, imagination and discovery once powered this world. Recover its three missing fragments and restore the core.</strong><em>Curiosity restores what is lost.</em></div>
+      <div class="meadow-guide" data-meadow-guide role="status">
+        <span data-meadow-guide-text>Rover: Find the Logic Gates circuit first. Move: A / D · Jump: Space · Interact: E.</span>
+        <div class="meadow-discovery-icons" aria-label="Project discoveries">
+          <span data-discovery-badge="logic-gates" aria-label="Logic Gates not discovered">∧</span>
+          <span data-discovery-badge="hour-ai" aria-label="Hour of AI not discovered">AI</span>
+          <span data-discovery-badge="robotics" aria-label="Robotics not discovered">R</span>
+        </div>
+      </div>
       <div class="game-hud" aria-label="Adventure status">
         <div class="game-hud__brand"><span>ADVENTURE 01</span><strong>LAUNCH MEADOW</strong></div>
-        <div class="game-hud__mission"><span>Explore Launch Meadow</span><b data-game-coins aria-live="polite" aria-atomic="true">Coins 0 / 9</b><b data-game-discoveries>Discoveries 0 / 3</b></div>
+        <div class="game-hud__mission"><span data-game-objective>Find Logic Gates · Discovery 01</span><b data-tree-progress>Discoveries 0 / 3 · Core slots 0 / 3</b><b data-robotics-progress hidden>Robotics question ready</b><b data-game-coins aria-live="polite" aria-atomic="true" hidden></b><b data-game-discoveries>Discoveries 0 / 3</b></div>
         <div class="game-hud__xp"><span>LV <b data-game-level>01</b></span><i><b data-game-xp-bar></b></i><strong data-game-xp>0 XP</strong></div>
       </div>
       <div class="adventure-viewport" tabindex="0" aria-label="Playable Launch Meadow scene">
@@ -79,20 +93,14 @@
           <div class="cloud cloud--two" aria-hidden="true"></div>
           <div class="hill hill--far" aria-hidden="true"></div>
           <div class="hill hill--near" aria-hidden="true"></div>
-          <div class="meadow-tree" aria-hidden="true"><span></span><i></i></div>
-          <div class="meadow-sign" aria-hidden="true"><b>01</b><span>Launch Meadow</span></div>
-          <div class="adventure-coin" data-coin="launch-coin-01" data-x="330" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-02" data-x="610" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-03" data-x="760" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-04" data-x="1060" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-05" data-x="1170" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-06" data-x="1450" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-07" data-x="1520" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-08" data-x="1590" data-y="96" role="img" aria-label="Gold coin"></div>
-          <div class="adventure-coin" data-coin="launch-coin-09" data-x="1660" data-y="96" role="img" aria-label="Gold coin"></div>
+          <div class="mission-sign" aria-label="Mission objective"><b>MISSION</b><span>Every box holds a spark! Discover them all to light up the tree and unlock the door.</span></div>
+          <div class="progress-tree progress-tree--one" data-progress-tree="logic-gates" aria-hidden="true"><span></span><i></i><b class="tree-heart"></b></div>
+          <div class="progress-tree progress-tree--two" data-progress-tree="hour-ai" aria-hidden="true"><span></span><i></i><b class="tree-heart"></b></div>
+          <div class="progress-tree progress-tree--three" data-progress-tree="robotics" aria-hidden="true"><span></span><i></i><b class="tree-heart"></b></div>
+          <div class="tree-pathway" data-tree-pathway aria-hidden="true"></div>
           <button class="meadow-discovery discovery--logic" type="button" data-discovery="logic-gates" data-x="430" aria-label="Discover Building the Logic Gates"><span>01</span><b>Logic Gates</b></button>
-          <button class="meadow-discovery discovery--hour-ai" type="button" data-discovery="hour-ai" data-x="900" aria-label="Discover Hour of AI"><span>02</span><b>Hour of AI</b></button>
-          <button class="meadow-discovery discovery--robotics" type="button" data-discovery="robotics" data-x="1280" aria-label="Discover Robotics"><span>03</span><b>Robotics</b></button>
+          <button class="meadow-discovery discovery--hour-ai" type="button" data-discovery="hour-ai" data-x="870" aria-label="Discover Hour of AI"><span>02</span><b>Hour of AI</b></button>
+          <button class="meadow-discovery discovery--robotics" type="button" data-discovery="robotics" data-x="1380" aria-label="Discover Robotics"><span>03</span><b>Robotics Project</b></button>
           <div class="companion-robot" aria-label="Companion robot" role="img">
             <svg viewBox="0 0 90 100" aria-hidden="true">
               <g class="robot-antenna"><path d="M45 22V8" fill="none" stroke="#111c2c" stroke-width="5"/><circle cx="45" cy="7" r="6" fill="#f6c453"/></g>
@@ -100,7 +108,7 @@
               <g class="robot-feet"><ellipse cx="31" cy="84" rx="12" ry="7" fill="#718ba5"/><ellipse cx="59" cy="84" rx="12" ry="7" fill="#718ba5"/></g>
             </svg>
           </div>
-          <div class="adventure-gate" aria-label="Adventure gate" role="img"><span></span><b>02</b></div>
+          <button class="adventure-gate" type="button" data-adventure-gate aria-label="Gate to Adventure 02"><span></span><b>02</b></button>
           <div class="student-character" aria-label="Student character" role="img">
             <svg viewBox="0 0 170 220" aria-hidden="true">
               <g class="character-shadow"><ellipse cx="85" cy="205" rx="48" ry="9"/></g>
@@ -125,19 +133,54 @@
         <button type="button" data-game-jump aria-label="Jump">Jump</button>
       </div>
       <div class="meadow-interaction" data-meadow-interaction hidden><span>[E]</span> <b>Explore</b></div>
+      <div class="meadow-toast" data-meadow-toast role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      <dialog class="meadow-challenge-panel" data-challenge-panel aria-labelledby="challenge-title">
+        <form method="dialog"><button aria-label="Close challenge">Close</button></form>
+        <p class="eyebrow">DISCOVERY CHALLENGE</p>
+        <h2 id="challenge-title" data-challenge-title>Restore the circuit</h2>
+        <section data-challenge-view="logic-gates">
+          <p>Set both inputs so the AND gate reaches the target output.</p>
+          <p class="logic-challenge__target">TARGET OUTPUT <strong>ON</strong></p>
+          <div class="logic-challenge__controls">
+            <button type="button" data-logic-input="0" aria-pressed="false">Input A · OFF</button>
+            <button type="button" data-logic-input="1" aria-pressed="false">Input B · OFF</button>
+          </div>
+          <p class="logic-challenge__output">A AND B = <strong data-logic-output>OFF</strong></p>
+        </section>
+        <section data-challenge-view="hour-ai" hidden>
+          <p>Follow the pattern and choose the next shape.</p>
+          <div class="ai-pattern" aria-label="Circle, triangle, circle, triangle, what comes next?"><span>●</span><span>▲</span><span>●</span><span>▲</span><b>?</b></div>
+          <div class="ai-pattern__choices">
+            <button type="button" data-ai-choice="circle" aria-label="Choose circle">●</button>
+            <button type="button" data-ai-choice="triangle" aria-label="Choose triangle">▲</button>
+            <button type="button" data-ai-choice="square" aria-label="Choose square">■</button>
+          </div>
+        </section>
+        <section data-challenge-view="robotics" hidden>
+          <p>Choose the sensor that helps a robot detect an obstacle.</p>
+          <div class="robotics-challenge__choices">
+            <button type="button" data-robotics-choice="ultrasonic">Ultrasonic sensor</button>
+            <button type="button" data-robotics-choice="microphone">Microphone</button>
+            <button type="button" data-robotics-choice="temperature">Temperature sensor</button>
+          </div>
+        </section>
+        <p data-challenge-feedback role="status" aria-live="polite"></p>
+      </dialog>
       <dialog class="meadow-discovery-panel" data-discovery-panel aria-label="Discovery information">
-        <form method="dialog"><button aria-label="Close discovery">Close</button></form>
+        <form method="dialog"><button aria-label="Return to Meadow">Return to Meadow</button></form>
         <p class="eyebrow" data-panel-eyebrow>Discovery</p>
         <h2 data-panel-title></h2>
         <p data-panel-description></p>
-        <a data-panel-link href="#">Open portfolio section</a>
+        <a data-panel-link href="#">Explore Project</a>
       </dialog>
       <dialog class="adventure-completion" data-completion-panel aria-labelledby="completion-title">
         <button class="adventure-completion__close" type="button" data-completion-close aria-label="Close completion panel">Close</button>
-        <p class="eyebrow">ADVENTURE 01 COMPLETED</p>
-        <h2 id="completion-title">ADVENTURE 01 COMPLETED</h2>
-        <p class="adventure-completion__quote">Every discovery opens a new possibility.</p>
+        <p class="eyebrow">THE RESTORATION CORE IS ALIVE</p>
+        <h2 id="completion-title">LAUNCH MEADOW RESTORED</h2>
+        <p class="adventure-completion__quote">Three discoveries. One curious mind.</p>
+        <p class="adventure-completion__secret" data-completion-secret>A secret question may still be hidden among the Curiosity Tree's roots.</p>
         <button class="adventure-completion__continue" type="button" data-completion-continue>CONTINUE TO ADVENTURE 02 →</button>
+        <button class="adventure-completion__replay" type="button" data-completion-replay>REPLAY LAUNCH MEADOW</button>
       </dialog>
       <dialog class="game-pause" aria-label="Pause menu">
         <form method="dialog">
@@ -155,7 +198,7 @@
         <div class="work-grid">
           <article class="work-card"><a href="projects.html#logic-gates" data-mission="logic-gates"><div class="work-card__visual"><img src="assets/images/logic%20gate/picture%20logic%20gate.jpeg" alt="Logic-gate circuit built on a breadboard"></div><div class="work-card__text"><p>Project 01 · Digital electronics</p><h3>Building the Logic Gates</h3></div></a></article>
           <article class="work-card"><a href="projects.html#hour-ai" data-mission="hour-ai"><div class="work-card__visual"><img src="assets/images/hour%20of%20ai/pic%20hour%20of%20ai.jpeg" alt="Student holding an Hour of AI activity completion certificate"></div><div class="work-card__text"><p>Project 02 · Education outreach</p><h3>Hour of AI</h3></div></a></article>
-          <article class="work-card"><a href="projects.html#robotics" data-mission="robotics"><div class="work-card__visual work-card__visual--text"><span>03</span><small>Sensors · motors · routes</small></div><div class="work-card__text"><p>Project 03</p><h3>Robotics</h3></div></a></article>
+          <article class="work-card"><a href="projects.html#robotics" data-mission="robotics"><div class="work-card__visual"><img src="assets/images/robotics/path.jpeg" alt="LEGO robotics project" loading="lazy"></div><div class="work-card__text"><p>Project 03</p><h3>Robotics</h3></div></a></article>
           <article class="work-card"><a href="research.html#tomorrow" data-mission="tomorrow-scientists"><div class="work-card__visual"><img src="assets/images/tom.%20scie/vis1.jpeg" alt="Renewable energy storage distribution and correlation visualizations"></div><div class="work-card__text"><p>04 · Tomorrow’s Scientists</p><h3>Optimizing Energy Efficiency in the Era of Climate Change Using Machine Learning</h3></div></a></article>
           <article class="work-card"><a href="research.html#prague" data-mission="prague-conference"><div class="work-card__visual"><img src="assets/images/conf%20eng%20/cert.jpeg" alt="Certificate of participation in the International Conference on Engineering and Natural Sciences in Prague"></div><div class="work-card__text"><p>05 · Prague, Czechia</p><h3>International Conference on Engineering and Natural Sciences</h3></div></a></article>
           <article class="work-card"><a href="research.html#cambridge" data-mission="cambridge-programme"><div class="work-card__visual"><img src="assets/images/advres/coll.jpeg" alt="Cambridge college building at sunset"></div><div class="work-card__text"><p>06 · Advanced Research Programme</p><h3>Computer Science &amp; Artificial Intelligence</h3></div></a></article>

@@ -8,9 +8,8 @@
   toggle.textContent="Adventure";
   if(header)header.insertBefore(toggle,header.querySelector(".nav-toggle"));
 
-  const saved=(()=>{try{return localStorage.getItem("curiosity_adventure")==="on"}catch(error){return false}})();
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let enabled=saved&&!reduced;
+  let enabled=false;
   const viewport=stage.querySelector(".adventure-viewport");
   const world=stage.querySelector(".adventure-world");
   const character=stage.querySelector(".student-character");
@@ -20,7 +19,6 @@
     stage.hidden=!enabled;
     toggle.setAttribute("aria-pressed",enabled?"true":"false");
     toggle.textContent=enabled?"Classic":"Adventure";
-    try{localStorage.setItem("curiosity_adventure",enabled?"on":"off")}catch(error){}
     if(enabled){stage.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"});viewport.focus({preventScroll:true})}
   }
   toggle.addEventListener("click",()=>setMode(!enabled));

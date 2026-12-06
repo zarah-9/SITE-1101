@@ -29,6 +29,59 @@
     });
   }
 
+  const adventureRoutes = {
+    "01": { href: "index.html?adventure=01#launch-meadow", label: "← Return to Adventure 01" },
+    "02": { href: "projects.html?adventure=02#inventors-workshop", label: "← Return to Adventure 02" },
+    "03": { href: "adventure-03.html?adventure=03#learning-lab", label: "← Return to Adventure 03" },
+    "04": { href: "adventure-04.html?adventure=04&resume=04#missing-researcher", label: "← Return to Adventure 04" }
+  };
+  const params = new URLSearchParams(window.location.search);
+  const activeAdventure = params.get("adventure");
+  const returnAdventure = params.get("return");
+  const adventureNumber = adventureRoutes[activeAdventure] ? activeAdventure : returnAdventure;
+
+  if (adventureNumber && adventureRoutes[adventureNumber]) {
+    const route = adventureRoutes[adventureNumber];
+    document.querySelectorAll("a[href]").forEach((link) => {
+      if (link.closest(".adventure-return-banner")) return;
+      const destination = new URL(link.href, window.location.href);
+      if (destination.origin !== window.location.origin) return;
+      if (destination.pathname === window.location.pathname || destination.searchParams.has("adventure")) return;
+      destination.searchParams.set("return", adventureNumber);
+      if (adventureNumber === "04" && destination.pathname.endsWith("/resume.html")) {
+        destination.searchParams.set("resume", "04");
+      }
+      link.href = destination.href;
+    });
+
+    if (returnAdventure && adventureRoutes[returnAdventure]) {
+      const main = document.querySelector("main");
+      const heading = main?.querySelector(".hero, .page-hero, .about-head, .resume-head, .projects-head");
+      if (main && heading) {
+        const banner = document.createElement("div");
+        banner.className = "adventure-return-banner";
+        const link = document.createElement("a");
+        link.className = "button button--ghost";
+        const returnUrl = new URL(route.href, window.location.href);
+        returnUrl.searchParams.set("resume", adventureNumber);
+        if (adventureNumber === "01" && params.has("discovery")) {
+          returnUrl.searchParams.set("discovery", params.get("discovery"));
+        }
+        link.href = returnUrl.href;
+        link.textContent = route.label;
+        banner.append(link);
+        heading.after(banner);
+      }
+    }
+  }
+
+  document.querySelectorAll("dialog a[href]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const dialog = link.closest("dialog");
+      if (dialog?.open) dialog.close();
+    });
+  });
+
   document.querySelectorAll(".media-slot").forEach((slot) => {
     const image = slot.querySelector(".media-slot__image");
     const plate = slot.querySelector(".plate");
