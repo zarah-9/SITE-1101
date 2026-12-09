@@ -13,7 +13,7 @@ A responsive academic portfolio for Zahra Baghirzade, bringing together Computer
 - `index.html` — Home and Adventure 01, Launch Meadow
 - `about.html` — Academic profile and a four-sector interactive journey
 - `projects.html` — Logic Gates, Hour of AI, Robotics, and Adventure 02, The Inventor's Workshop
-- `research.html` — Four research and experience entries, plus Adventure 03, The Learning Lab
+- `research.html` — Four research and experience entries, with Adventure 03's game above the classic page
 - `resume.html` — CV and academic achievements, with the Adventure 04 games above the four-room map
 - `thinking-room.html` — Interactive mathematical problems
 - `adventure-04.html` — The Missing Researcher
@@ -62,7 +62,7 @@ The site uses relative paths and has no build step. To deploy, enable GitHub Pag
 
 - `index.html`, `about.html`, `projects.html`, `research.html`, and `resume.html` contain the corresponding portfolio content.
 - `thinking-room.html` contains the Thinking Room interface.
-- `adventure-03.html` and `adventure-04.html` contain standalone adventure interfaces.
+- `adventure-03.html` and `adventure-04.html` contain standalone adventure interfaces; internal Adventure 03 links open its game embedded on `research.html`.
 - Shared navigation and media behavior live in `js/site.js`; XP and portfolio progression are in `js/gamification.js`.
 - Adventure logic and styles live under `game/`.
 - Shared styles are in `css/base.css`, with page-specific styles in `css/`.

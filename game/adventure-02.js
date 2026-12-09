@@ -349,7 +349,7 @@ if(stage){
   completionPanel.addEventListener("cancel",()=>{completionDismissed=true});
   completionPanel.addEventListener("close",()=>{completionDismissed=true});
   completionContinue.addEventListener("click",()=>{
-    window.location.href="adventure-03.html?adventure=03#learning-lab";
+    window.location.href="research.html?adventure=03#learning-lab";
   });
 
   toggle.addEventListener("click",()=>setMode(!enabled));

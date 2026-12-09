@@ -32,7 +32,7 @@
   const adventureRoutes = {
     "01": { href: "index.html?adventure=01#launch-meadow", label: "← Return to Adventure 01" },
     "02": { href: "projects.html?adventure=02#inventors-workshop", label: "← Return to Adventure 02" },
-    "03": { href: "adventure-03.html?adventure=03#learning-lab", label: "← Return to Adventure 03" },
+    "03": { href: "research.html?adventure=03#learning-lab", label: "← Return to Adventure 03" },
     "04": { href: "adventure-04.html?adventure=04&resume=04#missing-researcher", label: "← Return to Adventure 04" }
   };
   const params = new URLSearchParams(window.location.search);
