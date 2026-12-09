@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume — Zahra Baghirzade</title>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/resume.css">
+  <link rel="stylesheet" href="game/css/missing-researcher.css">
+  <link rel="stylesheet" href="adventure04-games.css">
+  <link rel="stylesheet" href="css/resume.css?v=2">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script type="module" src="game/adventure-04.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -15,7 +18,7 @@
     <div class="wrap header-bar">
       <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
       <div class="explorer-chip"><span>LV <b data-explorer-level>01</b></span><span class="explorer-chip__xp"><i data-xp-bar></i></span><b data-xp>0 XP</b></div>
-      <a class="button button--ghost adventure-toggle" href="adventure-04.html?adventure=04&amp;resume=04#missing-researcher" aria-label="Continue Adventure 04, The Missing Researcher">Adventure</a>
+      <a class="button button--ghost adventure-toggle" href="adventure-04.html?adventure=04&amp;resume=04&amp;games=04#missing-researcher" aria-label="Continue Adventure 04, The Missing Researcher">Adventure</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="research.html">Research &amp; Experience</a></li><li><a href="resume.html" aria-current="page">Resume</a></li><li><a href="thinking-room.html">Thinking Room</a></li>
@@ -23,14 +26,136 @@
             <li><a href="index.html?adventure=01#launch-meadow">Adventure 01 · Launch Meadow</a></li>
             <li><a href="projects.html?adventure=02#inventors-workshop">Adventure 02 · Inventor's Workshop</a></li>
             <li><a href="adventure-03.html?adventure=03#learning-lab">Adventure 03 · Learning Lab</a></li>
-            <li><a href="adventure-04.html?adventure=04&amp;resume=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
+            <li><a href="adventure-04.html?adventure=04&amp;resume=04&amp;games=04#missing-researcher">Adventure 04 · Missing Researcher</a></li>
           </ul></details></li>
         </ul>
       </nav>
     </div>
   </header>
   <main id="content">
-    <header class="resume-head"><div class="wrap"><div><p class="eyebrow">Resume</p><h1>Zahra Baghirzade</h1></div></div></header>
+    <header class="resume-head"><div class="wrap"><div><p class="eyebrow">Resume</p><h1>Zahra Baghirzade</h1></div><a class="button button--ghost" href="resume.html?restart=1#missing-researcher">Replay Adventure 04</a></div></header>
+
+    <section class="missing-landing" data-quest-landing>
+      <div class="missing-landing__card">
+        <p class="eyebrow">ADVENTURE 04 · THE CURIOSITY QUEST</p>
+        <h2>The Missing Researcher</h2>
+        <p>The Curiosity Archive has lost its researcher profile. Recover six academic keys, explore four formal research projects and five knowledge collections, then unlock the final archive.</p>
+        <p class="missing-landing__mission">RECOVER THE ACADEMIC KEYS.<br>EXPLORE FOUR RESEARCH PROJECTS.<br>DISCOVER FIVE KNOWLEDGE COLLECTIONS.<br>UNLOCK THE FINAL ARCHIVE.</p>
+        <button class="button" type="button" data-quest-start>Start the investigation</button>
+        <a class="missing-landing__portfolio" href="index.html">Return to the portfolio</a>
+      </div>
+    </section>
+
+    <section class="missing-game" id="missing-researcher" data-quest-stage aria-label="Adventure 04: The Missing Researcher" hidden>
+      <div class="quest-toolbar">
+        <div><p class="eyebrow">ADVENTURE 04</p><h2>The Missing Researcher</h2><p>Click a floor tile to move · E to interact · Explore every unlocked room</p></div>
+        <button class="button button--ghost" type="button" data-quest-close>Portfolio view</button>
+      </div>
+      <div class="quest-objective">
+        <div><span>MISSION OBJECTIVE</span><strong data-quest-objective>Collect all six academic keys in the Exam Hall.</strong></div>
+        <div><span>CURRENT ROOM</span><strong data-quest-room-label>Exam Hall</strong></div>
+        <div><span>INVENTORY</span><strong data-quest-inventory-count>0 / 6 academic keys</strong></div>
+      </div>
+      <div class="quest-layout">
+        <div class="quest-map-shell">
+          <div class="quest-map" data-campus-map aria-label="Four-room campus map"></div>
+          <div class="quest-movement" aria-label="Move the investigator">
+            <button type="button" data-step="up" aria-label="Move up">↑</button>
+            <div><button type="button" data-step="left" aria-label="Move left">←</button><button type="button" data-step="down" aria-label="Move down">↓</button><button type="button" data-step="right" aria-label="Move right">→</button></div>
+          </div>
+          <p class="quest-status" data-quest-status role="status" aria-live="polite">Move around the Exam Hall. Approach a key and press E to collect it.</p>
+        </div>
+        <aside class="quest-sidebar">
+          <section class="quest-panel" aria-labelledby="inventory-title">
+            <p class="eyebrow">CARRYING</p>
+            <h2 id="inventory-title">Inventory</h2>
+            <p class="quest-inventory-empty" data-inventory-empty>No academic keys collected yet. Explore the Exam Hall to add them to your checklist.</p>
+            <ul class="quest-inventory" data-quest-inventory></ul>
+            <div class="quest-keycards"><span>KEYCARDS</span><ul data-quest-keycards></ul></div>
+          </section>
+          <section class="quest-panel" aria-labelledby="journal-title">
+            <p class="eyebrow">EVIDENCE</p>
+            <h2 id="journal-title">Research Journal</h2>
+            <p class="quest-journal-empty" data-journal-empty>No research notes discovered yet.</p>
+            <ol class="quest-journal" data-quest-journal></ol>
+          </section>
+          <section class="quest-panel" data-research-checklist-panel aria-labelledby="research-checklist-title" hidden>
+            <p class="eyebrow">RESEARCH LABORATORY</p>
+            <h2 id="research-checklist-title">Research Experience Checklist</h2>
+            <p class="quest-checklist-count" data-research-checklist-count>0 / 4 sections explored</p>
+            <ol class="quest-checklist" data-research-checklist></ol>
+          </section>
+          <section class="quest-panel" data-collection-checklist-panel aria-labelledby="collection-checklist-title" hidden>
+            <p class="eyebrow">KNOWLEDGE LIBRARY</p>
+            <h2 id="collection-checklist-title">My Interests &amp; Knowledge</h2>
+            <p class="quest-checklist-count" data-collection-checklist-count>0 / 5 collections explored</p>
+            <ol class="quest-checklist" data-collection-checklist></ol>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <dialog class="quest-dialog" data-research-dialog aria-labelledby="research-dialog-title">
+      <form method="dialog"><button class="quest-dialog__close" type="submit" aria-label="Close research section">Close</button></form>
+      <p class="eyebrow">RESEARCH LABORATORY · PROJECT CHECKLIST</p>
+      <h2 id="research-dialog-title" data-research-dialog-title>Research project</h2>
+      <p data-research-dialog-description></p>
+      <p class="quest-feedback" data-research-dialog-feedback role="status" aria-live="polite"></p>
+      <a class="button quest-dialog__link" data-research-project-link href="research.html?return=04&amp;resume=04#tomorrow">Open the matching research section ↗</a>
+    </dialog>
+
+    <dialog class="quest-dialog" data-collection-dialog aria-labelledby="collection-dialog-title">
+      <form method="dialog"><button class="quest-dialog__close" type="submit" aria-label="Close knowledge collection">Close</button></form>
+      <p class="eyebrow">KNOWLEDGE LIBRARY · NOTEBOOK COLLECTION</p>
+      <h2 id="collection-dialog-title" data-collection-dialog-title>Collection</h2>
+      <p data-collection-dialog-description></p>
+      <ul class="quest-collection-topics" data-collection-topics></ul>
+      <p class="quest-feedback" data-collection-feedback role="status" aria-live="polite"></p>
+      <button class="button quest-dialog__link" type="button" data-collection-explore>Mark collection explored</button>
+    </dialog>
+
+    <dialog class="quest-dialog quest-completion" data-quest-completion aria-labelledby="completion-title">
+      <p class="eyebrow">FINAL ARCHIVE OPEN</p>
+      <h2 id="completion-title">IDENTITY RECOVERED</h2>
+      <p class="quest-completion__quote">Curiosity opened the door. Research revealed what was inside.</p>
+      <div class="quest-profile">
+        <strong>Zahra Baghirzade</strong>
+        <p>Computer Science student interested in mathematics, artificial intelligence and machine-learning research.</p>
+      </div>
+      <section class="quest-archive" aria-labelledby="archive-records-title">
+        <p class="eyebrow">RECOVERED RECORDS</p>
+        <h3 id="archive-records-title">Final Archive</h3>
+        <div class="quest-archive__grid">
+          <article>
+            <span>01</span>
+            <h4>Music &amp; Performance Certificates</h4>
+            <p>Certificates from music concerts, performances and musical participation.</p>
+            <p><strong>Recorded achievement:</strong> Music Diploma — Distinction.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h4>Reference Letters</h4>
+            <p>Academic and professional recommendation letters from teachers, professors or supervisors.</p>
+            <a href="assets/documents/reference-letter-professor.pdf" target="_blank" rel="noopener">View professor reference letter (PDF) ↗</a>
+            <a href="research.html?return=04&amp;resume=04#cambridge">View the Cambridge research experience ↗</a>
+          </article>
+          <article>
+            <span>03</span>
+            <h4>NOCN Certificate</h4>
+            <p><strong>Qualification:</strong> Research Skills for Academic Study</p>
+            <p><strong>Awarding organisation:</strong> NOCN</p>
+            <a href="assets/certificates/nocn-research-skills-for-academic-study.pdf" target="_blank" rel="noopener">View certificate (PDF) ↗</a>
+          </article>
+        </div>
+      </section>
+      <nav class="quest-completion__links" aria-label="Explore the portfolio">
+        <a class="button" href="research.html?return=04&amp;resume=04#tomorrow">Explore Research Experience</a>
+        <a class="button button--ghost" href="about.html?return=04#academic-background">View Academic Background</a>
+        <a class="button button--ghost" href="resume.html?return=04">Open Resume</a>
+      </nav>
+      <a class="quest-replay" href="adventure-04.html?adventure=04&amp;restart=1#missing-researcher">Replay Adventure 04</a>
+    </dialog>
+
     <div class="wrap resume-grid">
       <aside>
         <section><h2>Profile</h2><p>I study Computer Science and am interested in mathematics, artificial intelligence and machine-learning research.</p></section>
@@ -53,12 +178,19 @@
           <article class="resume-item"><span>04 · Research proposal</span><h3><a href="research.html#proposal">Structural Determinants of Model Vulnerability to Data Leakage</a></h3><p>Comparative study of model architecture and data leakage, developed under the close supervision of a Cambridge professor and a mathematics supervisor.</p></article>
         </section>
         <section><p class="resume-label">05 · Academic recognition</p><article class="resume-item"><h3>Professor reference</h3><p>Recognition of a position within the top 50% of students in the UniHive Education Advanced Research Programme.</p></article></section>
-        <section><p class="resume-label">06 · Interactive adventure</p><article class="resume-item"><span>Adventure 04</span><h3><a href="adventure-04.html?adventure=04&amp;resume=04#missing-researcher">The Missing Researcher</a></h3><p>A top-down detective adventure exploring academic achievements and research through rooms, puzzles and discoveries.</p></article></section>
+        <section><p class="resume-label">06 · Interactive adventure</p><article class="resume-item"><span>Adventure 04</span><h3><a href="adventure-04.html?adventure=04&amp;resume=04&amp;games=04#missing-researcher">The Missing Researcher</a></h3><p>A top-down detective adventure exploring academic achievements and research through rooms, puzzles and discoveries.</p></article></section>
       </div>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap footer__grid"><div><p class="footer__name">Zahra Baghirzade</p><p>The Curiosity Project</p></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="thinking-room.html">Thinking Room</a></nav><div class="footer__meta"><a href="https://github.com/zarah-9/SITE-1101">GitHub ↗</a><p>© <span data-year></span></p></div></div>
   </footer>
+  <script src="adventure04-games.js?v=2" defer></script>
+  <script>
+    window.addEventListener("load", () => {
+      const stage = document.querySelector("[data-quest-stage]");
+      if (stage?.hidden) document.querySelector("[data-quest-start]")?.click();
+    }, { once: true });
+  </script>
 </body>
 </html>

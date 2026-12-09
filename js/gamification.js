@@ -3,7 +3,7 @@
   const state = JSON.parse(localStorage.getItem(key) || '{"xp":0,"completed":[],"achievements":[]}');
   const levels = [
     [0, "Curious Beginner"], [100, "Explorer"], [250, "Investigator"],
-    [450, "Innovator"], [700, "Master Explorer"]
+    [400, "Innovator"], [700, "Master Explorer"]
   ];
   const missions = {
     "discover-home": [20, "First Steps"],

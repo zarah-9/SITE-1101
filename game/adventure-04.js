@@ -159,8 +159,7 @@ if (landing && stage) {
   ];
   const persistedProgressKey = "curiosity-adventure-progress-v1-04";
   const pageParams = new URLSearchParams(window.location.search);
-  const navigationEntry = performance.getEntriesByType("navigation")[0];
-  const freshStart = pageParams.get("restart") === "1" || navigationEntry?.type === "reload";
+  const freshStart = pageParams.get("restart") === "1";
 
   function loadPersistedProgress() {
     if (pageParams.get("restart") === "1") return null;

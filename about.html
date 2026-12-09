@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c2c">
   <title>About — Zahra Baghirzade</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/about-game.css">
   <script src="js/gamification.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/about-game.js" defer></script>
 </head>
-<body>
+<body class="about-world">
   <a class="skip" href="#content">Skip to content</a>
+  <canvas class="world-canvas" data-world-canvas aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="wrap header-bar">
       <a class="brand" href="index.html"><span class="brand__mark">ZB</span><span class="brand__name">The Curiosity Project</span></a>
@@ -28,42 +32,126 @@
       </nav>
     </div>
   </header>
-  <main id="content">
-    <header class="about-head">
-      <div class="wrap about-head__grid">
-        <div><p class="eyebrow">Academic profile</p><h1>About</h1></div>
+  <aside class="world-interface" aria-label="Space journey controls">
+    <p class="world-counter" data-world-counter aria-live="polite">0 / 4 stars</p>
+    <nav class="world-progress" aria-label="About sectors">
+      <span class="world-progress__fill" data-world-progress-fill></span>
+      <a href="#sector-intro" aria-label="Go to sector 1: Introduction" data-progress-dot="0">01</a>
+      <a href="#sector-alevels" aria-label="Go to sector 2: A-levels" data-progress-dot="1">02</a>
+      <a href="#sector-admissions" aria-label="Go to sector 3: Admissions tests" data-progress-dot="2">03</a>
+      <a href="#sector-finale" aria-label="Go to sector 4: Music and awards" data-progress-dot="3">04</a>
+    </nav>
+    <p class="world-hint" data-world-hint>Scroll to travel. Pull back the light to unlock.</p>
+    <button class="world-probe" type="button" data-world-probe aria-label="Curiosity probe. Drag back and release to launch. Arrow keys adjust the shot; Enter launches." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter">✦</button>
+    <div class="world-tools">
+      <button type="button" data-world-hint-button hidden>Hint</button>
+      <button type="button" data-world-skip hidden>Skip</button>
+      <button type="button" data-world-sound aria-label="Unmute sound" aria-pressed="false">♪</button>
+    </div>
+  </aside>
+  <main id="content" class="world-content">
+    <section class="world-sector world-sector--intro" id="sector-intro" data-world-sector="0" aria-labelledby="sector-intro-title">
+      <div class="wrap sector-wrap">
+        <header class="sector-heading" data-reveal>
+          <p class="eyebrow">01 · Launch point</p>
+          <h1 id="sector-intro-title">About Zahra</h1>
+          <p class="sector-heading__lead">I study Computer Science.</p>
+          <button class="about-world-skip" type="button" data-about-skip>Skip game, read About</button>
+        </header>
+        <article class="world-panel" data-world-panel="0" aria-describedby="seal-note-0">
+          <div class="world-panel__seal" aria-hidden="true"><span>✦ &nbsp; SEALED PROFILE</span><small>Pull back Curiosity and release to reveal</small></div>
+          <p class="eyebrow" data-reveal>Profile</p>
+          <h2 data-reveal>My interests</h2>
+          <p class="world-panel__copy" data-profile-item="about" data-reveal>I am especially interested in mathematics.</p>
+          <div class="world-stat" data-profile-item="sat" data-reveal>
+            <span class="world-stat__label">SAT score</span>
+            <strong><span data-count-up="1530" aria-hidden="true">1530</span><span class="world-sr-only">1530 out of 1600</span><small aria-hidden="true"> / 1600</small></strong>
+          </div>
+          <p class="seal-note" id="seal-note-0">Achievement details remain available to screen readers while sealed.</p>
+        </article>
+        <p class="sector-coordinate" data-reveal>SCROLL DOWN &nbsp; ↓</p>
       </div>
-    </header>
-    <section class="academic-overview" id="academic-background">
-      <div class="wrap"><p class="lede">I study Computer Science and am especially interested in mathematics.</p></div>
     </section>
-    <section class="achievement-section" id="sat">
-      <div class="wrap">
-        <header><p class="eyebrow">Standardized achievement</p><h2>SAT</h2></header>
-        <div class="sat-card"><strong>1530</strong><div><span>SAT score</span></div></div>
+
+    <section class="world-sector world-sector--alevels" id="sector-alevels" data-world-sector="1" aria-labelledby="sector-alevels-title">
+      <div class="wrap sector-wrap">
+        <header class="sector-heading" data-reveal>
+          <p class="eyebrow">02 · The science belt</p>
+          <h2 id="sector-alevels-title">A-level results</h2>
+          <p class="sector-heading__lead">A* in Mathematics, Further Mathematics and Chemistry; A in Physics.</p>
+        </header>
+        <article class="world-panel" data-world-panel="1" aria-describedby="seal-note-1">
+          <div class="world-panel__seal" aria-hidden="true"><span>✦ &nbsp; SEALED PROFILE</span><small>Pull back Curiosity and release to reveal</small></div>
+          <p class="eyebrow" data-reveal>A-level results</p>
+          <h2 data-reveal>3 A* · 1 A</h2>
+          <div class="world-subjects">
+            <article data-reveal><span>Mathematics</span><strong>A*</strong></article>
+            <article data-reveal><span>Further Mathematics</span><strong>A*</strong></article>
+            <article data-reveal><span>Chemistry</span><strong>A*</strong></article>
+            <article data-reveal><span>Physics</span><strong>A</strong></article>
+          </div>
+          <p class="seal-note" id="seal-note-1">Achievement details remain available to screen readers while sealed.</p>
+        </article>
+        <p class="sector-coordinate" data-reveal>SECTOR 02 &nbsp; · &nbsp; A-LEVELS</p>
       </div>
     </section>
-    <section class="achievement-section" id="alevel">
-      <div class="wrap">
-        <header><p class="eyebrow">A-level results</p><h2>3 A* · 1 A</h2></header>
-        <div class="subjects"><article><span>Mathematics</span><strong>A*</strong></article><article><span>Further Mathematics</span><strong>A*</strong></article><article><span>Chemistry</span><strong>A*</strong></article><article><span>Physics</span><strong>A</strong></article></div>
+
+    <section class="world-sector world-sector--admissions" id="sector-admissions" data-world-sector="2" aria-labelledby="sector-admissions-title">
+      <div class="wrap sector-wrap">
+        <header class="sector-heading" data-reveal>
+          <p class="eyebrow">03 · The blue expanse</p>
+          <h2 id="sector-admissions-title">Admissions tests</h2>
+          <p class="sector-heading__lead">STEP: SS. TMUA: 9.</p>
+        </header>
+        <article class="world-panel" data-world-panel="2" aria-describedby="seal-note-2">
+          <div class="world-panel__seal" aria-hidden="true"><span>✦ &nbsp; SEALED PROFILE</span><small>Pull back Curiosity and release to reveal</small></div>
+          <p class="eyebrow" data-reveal>Mathematical admissions tests</p>
+          <h2 data-reveal>My results</h2>
+          <div class="world-exams">
+            <article data-reveal><span>STEP</span><strong>SS</strong><p>Mathematical admissions test</p></article>
+            <article data-reveal><span>TMUA</span><strong><span data-count-up="9" aria-hidden="true">9</span><span class="world-sr-only">9</span></strong><p>Mathematical admissions test</p></article>
+          </div>
+          <div class="world-integral" aria-hidden="true">∫ f(x) dx = F(x)</div>
+          <p class="seal-note" id="seal-note-2">Achievement details remain available to screen readers while sealed.</p>
+        </article>
+        <p class="sector-coordinate" data-reveal>SECTOR 03 &nbsp; · &nbsp; TEST RESULTS</p>
       </div>
     </section>
-    <section class="achievement-section math-section" id="math-excellence">
-      <div class="wrap">
-        <header><p class="eyebrow">Mathematical excellence</p><h2>Admissions tests</h2></header>
-        <div class="math-symbol" aria-hidden="true">∫ f(x) dx = F(x)</div>
-        <div class="test-grid"><article><span>STEP</span><strong>SS</strong><p>Mathematical admissions test</p></article><article><span>TMUA</span><strong>9</strong><p>Mathematical admissions test</p></article></div>
+
+    <section class="world-sector world-sector--finale" id="sector-finale" data-world-sector="3" aria-labelledby="sector-finale-title">
+      <div class="wrap sector-wrap">
+        <header class="sector-heading" data-reveal>
+          <p class="eyebrow">04 · The far side</p>
+          <h2 id="sector-finale-title">Music and school awards</h2>
+          <p class="sector-heading__lead">I earned a Music Diploma with Distinction and a High School Diploma Gold Medal.</p>
+        </header>
+        <article class="world-panel world-panel--final" data-world-panel="3" aria-describedby="seal-note-3">
+          <div class="world-panel__seal" aria-hidden="true"><span>✦ &nbsp; SEALED PROFILE</span><small>Pull back Curiosity and release to reveal</small></div>
+          <div class="world-honours">
+            <article data-reveal><p class="eyebrow">Music Diploma</p><h2>Distinction</h2></article>
+            <article data-reveal><p class="eyebrow">High School Diploma</p><h2>Gold Medal</h2></article>
+          </div>
+          <p class="seal-note" id="seal-note-3">Achievement details remain available to screen readers while sealed.</p>
+        </article>
+        <section class="world-finale" data-world-finale hidden aria-labelledby="world-finale-title">
+          <p class="eyebrow">All four lights are connected</p>
+          <h2 id="world-finale-title">Profile complete</h2>
+          <p><strong data-world-total-xp>300 XP</strong> earned on this journey.</p>
+          <div class="world-finale__links">
+            <a class="button" href="projects.html">View Projects</a>
+            <a class="button button--ghost" href="thinking-room.html">Enter the Thinking Room</a>
+          </div>
+          <div class="world-finale__actions">
+            <button type="button" data-world-replay>Replay</button>
+            <button type="button" data-world-reset>Reset progress</button>
+          </div>
+        </section>
+        <p class="sector-coordinate" data-reveal>END OF PROFILE</p>
       </div>
     </section>
-    <section class="achievement-section">
-      <div class="wrap compact-achievements">
-        <article><p class="eyebrow">Music Diploma</p><h2>Distinction</h2></article>
-        <article><p class="eyebrow">High School Diploma</p><h2>Gold Medal</h2></article>
-      </div>
-    </section>
+    <p class="world-status" data-world-status role="status" aria-live="polite">Scroll to travel. Pull back the light to unlock.</p>
   </main>
-  <footer class="site-footer">
+  <footer class="site-footer world-footer">
     <div class="wrap footer__grid">
       <div><p class="footer__name">Zahra Baghirzade</p><p>The Curiosity Project</p></div>
       <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="thinking-room.html">Thinking Room</a></nav>
